@@ -1,0 +1,418 @@
+{
+ "additional_spending": 0.0,
+ "average_rate": 0.006999999999999999,
+ "breakdown_institutional": {
+  "ga_other_revenue": 13.4,
+  "ga_pb": -9.1,
+  "ga_primary_exp": 97.7,
+  "ga_social_security": 35.8,
+  "ga_tax": 75.2,
+  "ipss_benefit_by_function": {
+   "住宅": 0.6501,
+   "保健医療": 43.336200000000005,
+   "労働災害": 0.8763000000000001,
+   "合計": 138.30190000000002,
+   "失業": 1.5944,
+   "家族": 11.6577,
+   "生活保護その他": 6.2301,
+   "遺族": 6.3223,
+   "障害": 6.1604,
+   "高齢": 61.4746
+  },
+  "ipss_public_burden": {
+   "他の公費負担": 20.0496,
+   "国庫負担": 38.356300000000005
+  },
+  "local_net_exp": 45.4,
+  "local_pb": 4.0,
+  "local_tax": 49.4
+ },
+ "bridge": -6.200000000000006,
+ "checks": {
+  "bridge_local_vs_ordinary": -0.3999999999999999,
+  "bridge_national_vs_ga": -5.9,
+  "esri_s6_interest_paid_central_local": 9.3641,
+  "esri_s6_interest_received_central_local": 4.2549,
+  "esri_s6_local_tax_total": 46.4829,
+  "esri_s6_pb_central": -14.360700000000001,
+  "esri_s6_pb_local": 3.0841,
+  "mof_debt_report_ga_interest": 7.9,
+  "mof_debt_report_jgb_outstanding": 1079.7,
+  "mof_general_bonds_fy_end_quarterly_table": {
+   "R4.3末": 991.4111,
+   "R5.3末": 1027.0973000000001,
+   "R6.3末": 1053.6526000000001,
+   "R7.3末": 1079.7344,
+   "R8.3末": 1104.2984000000001
+  },
+  "national_sfa_history": [
+   {
+    "debt_national_increase": 41.8,
+    "ga_bonds_minus_redemption": 30.903,
+    "ga_bonds_settled": 42.303,
+    "ga_debt_redemption": 11.4,
+    "ga_interest_minus_ga_pb": 28.2,
+    "sfa_vs_ga": 13.6,
+    "sfa_vs_ga_gdp_pct": 2.671,
+    "year": 2010
+   },
+   {
+    "debt_national_increase": 22.3,
+    "ga_bonds_minus_redemption": 31.598,
+    "ga_bonds_settled": 42.798,
+    "ga_debt_redemption": 11.2,
+    "ga_interest_minus_ga_pb": 40.6,
+    "sfa_vs_ga": -18.3,
+    "sfa_vs_ga_gdp_pct": -3.63,
+    "year": 2011
+   },
+   {
+    "debt_national_increase": 34.9,
+    "ga_bonds_minus_redemption": 34.765,
+    "ga_bonds_settled": 47.465,
+    "ga_debt_redemption": 12.7,
+    "ga_interest_minus_ga_pb": 34.5,
+    "sfa_vs_ga": 0.4,
+    "sfa_vs_ga_gdp_pct": 0.079,
+    "year": 2012
+   },
+   {
+    "debt_national_increase": 39.6,
+    "ga_bonds_minus_redemption": 27.951,
+    "ga_bonds_settled": 40.851,
+    "ga_debt_redemption": 12.9,
+    "ga_interest_minus_ga_pb": 28.5,
+    "sfa_vs_ga": 11.1,
+    "sfa_vs_ga_gdp_pct": 2.138,
+    "year": 2013
+   },
+   {
+    "debt_national_increase": 30.3,
+    "ga_bonds_minus_redemption": 24.893,
+    "ga_bonds_settled": 38.493,
+    "ga_debt_redemption": 13.6,
+    "ga_interest_minus_ga_pb": 22.7,
+    "sfa_vs_ga": 7.6,
+    "sfa_vs_ga_gdp_pct": 1.424,
+    "year": 2014
+   },
+   {
+    "debt_national_increase": 33.1,
+    "ga_bonds_minus_redemption": 21.118,
+    "ga_bonds_settled": 34.918,
+    "ga_debt_redemption": 13.8,
+    "ga_interest_minus_ga_pb": 20.7,
+    "sfa_vs_ga": 12.4,
+    "sfa_vs_ga_gdp_pct": 2.247,
+    "year": 2015
+   },
+   {
+    "debt_national_increase": 23.8,
+    "ga_bonds_minus_redemption": 24.435,
+    "ga_bonds_settled": 38.035,
+    "ga_debt_redemption": 13.6,
+    "ga_interest_minus_ga_pb": 24.0,
+    "sfa_vs_ga": -0.2,
+    "sfa_vs_ga_gdp_pct": -0.036,
+    "year": 2016
+   },
+   {
+    "debt_national_increase": 23.3,
+    "ga_bonds_minus_redemption": 19.355,
+    "ga_bonds_settled": 33.555,
+    "ga_debt_redemption": 14.2,
+    "ga_interest_minus_ga_pb": 18.1,
+    "sfa_vs_ga": 5.2,
+    "sfa_vs_ga_gdp_pct": 0.916,
+    "year": 2017
+   },
+   {
+    "debt_national_increase": 20.4,
+    "ga_bonds_minus_redemption": 19.895,
+    "ga_bonds_settled": 34.395,
+    "ga_debt_redemption": 14.5,
+    "ga_interest_minus_ga_pb": 18.5,
+    "sfa_vs_ga": 1.9,
+    "sfa_vs_ga_gdp_pct": 0.333,
+    "year": 2018
+   },
+   {
+    "debt_national_increase": 11.6,
+    "ga_bonds_minus_redemption": 22.182,
+    "ga_bonds_settled": 36.582,
+    "ga_debt_redemption": 14.4,
+    "ga_interest_minus_ga_pb": 21.5,
+    "sfa_vs_ga": -9.9,
+    "sfa_vs_ga_gdp_pct": -1.735,
+    "year": 2019
+   },
+   {
+    "debt_national_increase": 58.4,
+    "ga_bonds_minus_redemption": 94.054,
+    "ga_bonds_settled": 108.554,
+    "ga_debt_redemption": 14.5,
+    "ga_interest_minus_ga_pb": 87.8,
+    "sfa_vs_ga": -29.4,
+    "sfa_vs_ga_gdp_pct": -5.304,
+    "year": 2020
+   },
+   {
+    "debt_national_increase": 45.5,
+    "ga_bonds_minus_redemption": 40.655,
+    "ga_bonds_settled": 57.655,
+    "ga_debt_redemption": 17.0,
+    "ga_interest_minus_ga_pb": 38.4,
+    "sfa_vs_ga": 7.1,
+    "sfa_vs_ga_gdp_pct": 1.231,
+    "year": 2021
+   },
+   {
+    "debt_national_increase": 34.3,
+    "ga_bonds_minus_redemption": 34.179,
+    "ga_bonds_settled": 50.479,
+    "ga_debt_redemption": 16.3,
+    "ga_interest_minus_ga_pb": 30.7,
+    "sfa_vs_ga": 3.6,
+    "sfa_vs_ga_gdp_pct": 0.608,
+    "year": 2022
+   },
+   {
+    "debt_national_increase": 24.9,
+    "ga_bonds_minus_redemption": 17.298,
+    "ga_bonds_settled": 34.998,
+    "ga_debt_redemption": 17.7,
+    "ga_interest_minus_ga_pb": 15.7,
+    "sfa_vs_ga": 9.2,
+    "sfa_vs_ga_gdp_pct": 1.485,
+    "year": 2023
+   },
+   {
+    "debt_national_increase": 24.4,
+    "ga_bonds_minus_redemption": 19.739,
+    "ga_bonds_settled": 37.139,
+    "ga_debt_redemption": 17.4,
+    "ga_interest_minus_ga_pb": 17.0,
+    "sfa_vs_ga": 7.4,
+    "sfa_vs_ga_gdp_pct": 1.151,
+    "year": 2024
+   }
+  ],
+  "pb_sna_local": 3.6,
+  "pb_sna_national": -15.0,
+  "sfa_history": [
+   {
+    "sfa_gdp_pct": 1.083,
+    "sfa_trillion": 5.976,
+    "year": 2015
+   },
+   {
+    "sfa_gdp_pct": -0.483,
+    "sfa_trillion": -2.689,
+    "year": 2016
+   },
+   {
+    "sfa_gdp_pct": 0.193,
+    "sfa_trillion": 1.095,
+    "year": 2017
+   },
+   {
+    "sfa_gdp_pct": -0.142,
+    "sfa_trillion": -0.807,
+    "year": 2018
+   },
+   {
+    "sfa_gdp_pct": -2.125,
+    "sfa_trillion": -12.128,
+    "year": 2019
+   },
+   {
+    "sfa_gdp_pct": 0.087,
+    "sfa_trillion": 0.483,
+    "year": 2020
+   },
+   {
+    "sfa_gdp_pct": 0.595,
+    "sfa_trillion": 3.431,
+    "year": 2021
+   },
+   {
+    "sfa_gdp_pct": 0.392,
+    "sfa_trillion": 2.318,
+    "year": 2022
+   },
+   {
+    "sfa_gdp_pct": 0.049,
+    "sfa_trillion": 0.301,
+    "year": 2023
+   },
+   {
+    "sfa_gdp_pct": 0.241,
+    "sfa_trillion": 1.547,
+    "year": 2024
+   }
+  ],
+  "shisan_ga_interest": 7.9
+ },
+ "compensation": 314.1732,
+ "debt": 1243.2,
+ "debt_prev": 1221.8,
+ "debt_prev2": 1199.9,
+ "fb": -16.4,
+ "gross_interest": 8.552599999999998,
+ "local": {
+  "average_rate": 0.005870160810005956,
+  "debt": 164.9,
+  "debt_prev": 167.9,
+  "debt_service": 12.1,
+  "fb": 2.9,
+  "fund_accumulation": -0.10000000000000009,
+  "gross_interest": 0.9856,
+  "issuance": 8.1144,
+  "pb": 3.6,
+  "principal": 11.1144,
+  "received_interest": 0.28559999999999985
+ },
+ "national": {
+  "average_rate": 0.007179998102286742,
+  "debt": 1078.3,
+  "debt_prev": 1053.9,
+  "debt_prev2": 1029.0,
+  "gross_interest": 7.566999999999998,
+  "pb": -14.9,
+  "received_interest": 3.1670000000000007,
+  "sfa": 1.932999999999863
+ },
+ "net_interest": 5.099999999999998,
+ "nominal_gdp": 642.7812,
+ "nominal_gdp_shisan": 642.8,
+ "non_tax_revenue": 13.4,
+ "other_exp": 84.69409999999999,
+ "other_exp_lines": {
+  "nonpersonnel": 54.57529999999999,
+  "personnel": 30.1188
+ },
+ "pb": -11.3,
+ "pb_institutional": -5.099999999999994,
+ "primary_exp": 143.1,
+ "received_interest": 3.4526000000000003,
+ "sfa": 1.547400000000092,
+ "source": "政府試算の詳細計数表（成長戦略実現ケース①。起点の年度は全ケース共通）を正とし、内訳は台帳の各資料で按分した",
+ "split": {
+  "bridge_local": -0.3999999999999999,
+  "bridge_national": -5.800000000000006,
+  "checks": {
+   "bridge_local_history": [
+    {
+     "bridge_local": -0.8999999999999999,
+     "gdp_pct": -0.16307302047472366,
+     "year": 2015
+    },
+    {
+     "bridge_local": -0.9000000000000001,
+     "gdp_pct": -0.16178321049793282,
+     "year": 2016
+    },
+    {
+     "bridge_local": -1.0,
+     "gdp_pct": -0.17614937466971992,
+     "year": 2017
+    },
+    {
+     "bridge_local": -0.09999999999999987,
+     "gdp_pct": -0.017546938059308625,
+     "year": 2018
+    },
+    {
+     "bridge_local": -0.19999999999999996,
+     "gdp_pct": -0.03505082369435681,
+     "year": 2019
+    },
+    {
+     "bridge_local": -0.7000000000000001,
+     "gdp_pct": -0.12628540501533467,
+     "year": 2020
+    },
+    {
+     "bridge_local": 0.3000000000000007,
+     "gdp_pct": 0.05202913631633727,
+     "year": 2021
+    },
+    {
+     "bridge_local": 1.0,
+     "gdp_pct": 0.1690045631232043,
+     "year": 2022
+    },
+    {
+     "bridge_local": 1.4000000000000004,
+     "gdp_pct": 0.22595222724338287,
+     "year": 2023
+    },
+    {
+     "bridge_local": -0.3999999999999999,
+     "gdp_pct": -0.062227753578095825,
+     "year": 2024
+    }
+   ],
+   "ga_local_allocation_published": 19.6,
+   "ga_pb_published": -9.1,
+   "kofu_consumption_statutory_base_model": 4.8770521732079795,
+   "kofu_consumption_statutory_base_published": 4.8791,
+   "kofu_local_corporate_base_model": 2.119224828419619,
+   "kofu_statutory_base_model": 18.396542107970852,
+   "kofu_statutory_plan_published": 21.010611,
+   "kofu_statutory_plan_recomputed": 21.010611,
+   "pb_local_sna_model": 3.6,
+   "pb_local_sna_published": 3.6,
+   "pb_national_sna_model": -14.9,
+   "pb_national_sna_published": -15.0,
+   "plan_fill_base_year": {
+    "kofuzei": 0.5988,
+    "rinzai_bond": 0.4544,
+    "zaitai_bond": 0.76
+   },
+   "plan_shortfall_base_year": 1.8132000000000001,
+   "settle_local_revenue_excl_bonds_reserves": 111.39850000000001,
+   "settle_local_tax_plus_joyo": 49.365300000000005,
+   "shisan_local_tax": 49.4,
+   "ss_local_published": 20.049574,
+   "ss_national_published": 38.356322999999996
+  },
+  "kofuzei": 19.9346,
+  "local_other_exp": 56.26048976088413,
+  "local_other_exp_share_np": 0.5905490168791402,
+  "local_other_revenue": 12.045999999999992,
+  "local_primary_exp": 98.7,
+  "local_revenue": 102.7,
+  "national_primary_exp": 97.69999999999999,
+  "national_revenue": 88.6,
+  "pb_local_inst": 4.0,
+  "pb_national_inst": -9.099999999999994,
+  "special_grant": 1.1332,
+  "ss_local": 20.04957502983988,
+  "ss_national": 38.356324970160124,
+  "subsidy": 20.1862,
+  "subsidy_ss": 10.343935209275998,
+  "tax_local": 49.400000000000006,
+  "tax_national": 75.19999999999999
+ },
+ "ss_programs": {
+  "care": 6.174640021270761,
+  "family": 7.806161783453996,
+  "medical": 18.37840619596851,
+  "other": 12.1176850336663,
+  "pension": 13.929006965640435
+ },
+ "ss_total": 58.4059,
+ "tax_lines": {
+  "consumption_local": 7.3482166560175886,
+  "consumption_national": 25.010523965169124,
+  "corporate_national": 17.902558083584,
+  "income_local": 16.656262410477833,
+  "income_national": 21.199550723693743,
+  "other_local": 25.39552093350458,
+  "other_national": 11.087367227553127
+ },
+ "tax_total": 124.6,
+ "unit": "兆円",
+ "year": 2024
+}

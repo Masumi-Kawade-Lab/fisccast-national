@@ -1,0 +1,65 @@
+# FiscCast/National 改訂版モデルの設定（年の数字はここにだけ書く）
+
+base_year = 2024            # 起点の年度（実績の最終年度）
+horizon = 2070              # 推計の終了年度
+gdp_vintage = "2026Q1_2nd"  # 政府試算が使ったGDP速報の版（2026年1–3月期2次速報）
+shisan_vintage = "2026-07"  # 政府試算の版（令和8年7月30日）
+
+[shisan]
+# 政府試算の本文にある約束事。版が変わったら本文で確かめて直す（設計書11.1節の手順5）。
+# 追加財政支出：「2027年度に10兆円とした上で、その後は、非社会保障歳出と同じく、物価・賃金上昇率並みに増加」（本体 p.1 脚注6、p.34）
+additional_spending_start = 2027
+additional_spending_first_year_trillion = 10.0
+default_case = "growth2"
+# 追加財政支出に伴う地方負担：「国土強靱化の経費については、国費に伴い地方負担（1.3兆円）も発生すると想定」（本体 p.13 脚注23）。
+# 追加財政支出の初年度の額（10兆円）に対する割合として延ばす
+additional_spending_local_burden_first_year_trillion = 1.3
+
+# ケースの名前は版ごとに変わる。label は「計数表 (長期)」の見出し、detail_key は「財政の詳細計数表（…・長期）」のシート名の一部
+[shisan.cases.growth1]
+label = "成長戦略実現ケース①"
+detail_key = "成長戦略実現①"
+[shisan.cases.growth2]
+label = "成長戦略実現ケース②"
+detail_key = "成長戦略実現②"
+[shisan.cases.baseline]
+label = "現状投影ケース"
+detail_key = "現状投影"
+
+[link]
+# 政府試算に接続する期間の最終年度。起点の翌年度からこの年度までは、税収・その他収入・社会保障・その他の歳出・
+# つなぎ項目・追加財政支出（と地方の公債等残高）を政府試算の値にそろえ、利用者の前提を効かせない。
+# 翌年度以降は、この年度の水準からモデルの規則で延ばす。
+end_year = 2027
+
+[options]
+# 利用者が動かす前提を効かせ始める年度（設計書6章「2028年度以降」）。link.end_year より後でなければならない
+user_shift_start = 2028
+consumption_tax_change_start = 2028
+
+[local_debt]
+# 地方債の償還（内閣府「経済財政モデル（2026年度版）資料集」p.43：20年の元利均等償還、元金は発行の3年度目から）
+term = 20
+grace = 2
+new_issue_premium = 0.0   # 新規の地方債の金利－名目長期金利（資料集では「財政融資資金貸出利回り＝長期金利＋リスクプレミアム」。値は未公表のため0と仮置き）
+
+[security]
+# 国家安全保障戦略（2022年12月）の「対GDP比2%」の分母のGDPの年度（11兆円程度＝この年度のGDPの2%）
+strategy_gdp_year = 2022
+
+[local_finance]
+# 地方財政計画の財源保障の方式（設計書2.3節、決定D4）。'a'＝国が補塡（既定）、'a1'＝折半、'b'＝法定率で固定
+guarantee_mode = "a"
+# 消費税（10%）のうち国の消費税の割合（消費税7.8%、地方消費税2.2%。消費税法第29条・地方税法第72条の83）
+consumption_national_share = 0.78
+# 地方のつなぎ項目（SNAの地方PB－普通会計のPB）の接続期間の後の延ばし方。
+# "history_mean"＝過去10年（決算）の対GDP比の平均（第2段階で決定）、"link_end"＝接続の最終年度の対GDP比
+bridge_after_link = "history_mean"
+
+[calendar]
+# 和暦の元年の前年（和暦n年度＝値＋n）。表の和暦の年度を西暦に直すときに使う（財政統計 第4表など）
+era_offsets = { "昭和" = 1925, "平成" = 1988, "令和" = 2018 }
+
+[paths]
+raw = "raw"
+build = "build"

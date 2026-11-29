@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>このサイトについて｜財政の見通しを試す（試作）</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="proto-banner" role="status">試作版：数値は今後変わります。引用はご遠慮ください</p>
+<header class="site-header">
+  <div class="wrap">
+    <p class="badge">試作版・公開前</p>
+    <h1>このサイトについて</h1>
+    <p class="lead"><a class="back" href="index.html">← 財政の見通しを試す（計算の画面）に戻る</a></p>
+  </div>
+</header>
+
+<main class="wrap about">
+  <p class="attrib" id="attribution"></p>
+
+  <h2>何を計算しているか</h2>
+  <p>内閣府「中長期の経済財政に関する試算」（以下「政府試算」）に準拠した<strong>独自推計</strong>です。既定の前提では政府試算にできるだけ近い結果を出し、利用者が経済の伸び・物価・金利・消費税率・医療介護の伸び・政策などの前提を変えたときに、国と地方の財政（基礎的財政収支と借金の残高）がどう変わるかを計算します。</p>
+  <ul>
+    <li>使っている政府試算：<span data-label="shisan"></span></li>
+    <li>GDPの版：<span data-label="gdp"></span></li>
+    <li>人口：<span data-label="population"></span></li>
+    <li>起点の年度：<span data-label="base_year"></span></li>
+  </ul>
+
+  <h2>計算の方法の要点</h2>
+  <h3>期間の区切り</h3>
+  <ul>
+    <li><span data-y="base_year"></span>年度は実績です。</li>
+    <li><span data-y="link_first"></span>〜<span data-y="link_end"></span>年度は、政府試算の値に合わせています（「政府試算に接続」）。利用者の前提は、<span data-y="shift_start"></span>年度から効きます。ただし「追加の支出」と「政策」は、開始年度から効きます。</li>
+    <li><span data-y="shift_start"></span>〜<span data-y="shisan_end"></span>年度は、本推計の規則で延ばした値です（政府試算の範囲）。</li>
+    <li><span data-y="ext_first"></span>〜<span data-y="horizon"></span>年度は、政府試算の範囲の外です。最終年度の伸び率と金利の差で延ばした、本推計の独自の延長です。</li>
+  </ul>
+  <h3>国・地方の合計</h3>
+  <ul>
+    <li>税収は税目ごとに、課税ベース（名目GDP・雇用者報酬）の伸びと弾性値で延ばします。</li>
+    <li>社会保障の公費は、年齢区分別の人口と1人あたりの費用の伸び（医療は賃金と物価の平均＋上乗せ、介護は賃金と物価の加重平均など）で延ばします。</li>
+    <li>その他の歳出は、人件費は賃金並み、それ以外は物価と賃金の加重平均で延ばします（政府試算と同じ考え方）。</li>
+    <li>政府試算が置いている追加の支出（物価を除いて毎年10兆円）と、それに伴う地方負担を含めます。</li>
+    <li>国の制度（一般会計など）と統計（国民経済計算）の基礎的財政収支の差は、「つなぎ項目」として明示します。</li>
+    <li>利払費は、借金の平均の残存期間に応じて、新しく借りる金利に少しずつ近づく平均金利で計算します。新しく借りる金利には0%の下限を置いています。</li>
+  </ul>
+  <h3>国と地方</h3>
+  <ul>
+    <li>消費税は国7.8：地方2.2で分けます。地方交付税の原資は、法律で決まった割合（所得税・法人税の33.1%、酒税の50%、消費税の19.5%、地方法人税の全額）と加減算で計算します。</li>
+    <li>社会保障の公費は、制度ごとの国と地方の負担割合で分けます（社会保障費用統計による仮の値）。</li>
+    <li>前提や政策で地方の財源が政府の見通しより増えたり減ったりしたとき、それを国と地方のどちらが受け止めるかを選べます。既定は「国が受け止める」です。</li>
+  </ul>
+  <h3>計算に入れていないもの</h3>
+  <ul>
+    <li>政策や前提の変化が、景気・物価・金利に与える影響（波及）は入れていません。</li>
+    <li>復興・脱炭素（GX）・AI半導体の支出と財源は、政府試算の既定と同じく除いています。</li>
+  </ul>
+
+  <h2>政府試算との差</h2>
+  <p>前提を変えない状態でも、本推計と政府試算には差があります。差の大きさは、計算の画面の注記に表示しています。主な理由は次のとおりです。</p>
+  <ul>
+    <li><strong>国の借金の増え方</strong>：政府試算では、国の借金が一般会計の赤字より毎年少し（対GDP比0.1〜0.3%）多く増えます。本推計はこの分を入れていません。中身（特別会計の国債など）を資料から特定できないためです。このため、本推計の国の借金の比率は、政府試算より少し低めに出ます。</li>
+    <li><strong>社会保障の伸び</strong>：本推計は年齢区分と1人あたりの費用で簡略に計算しているため、政府試算より伸びがやや遅くなります。今後の版で、医療・介護・年金を分けて計算する予定です。</li>
+    <li><strong>統計と制度の差（つなぎ項目）</strong>：本推計は、つなぎ項目を一定の比率で延ばしています。政府試算では年によって動くため、国と地方への分かれ方に差が出ます。</li>
+  </ul>
+
+  <h2>出典</h2>
+  <p>次の資料を「公共データ利用規約（第1.0版）」（デジタル庁）などに基づいて利用し、作成者が加工（集計・按分・推計）しています。本推計は政府が作成したものではありません。</p>
+  <div class="table-scroll"><table id="sources"><thead><tr><th>資料</th><th>入手先</th></tr></thead><tbody></tbody></table></div>
+
+  <h2>ライセンス</h2>
+  <ul>
+    <li>計算のコード（engine/、web/ など）：MIT ライセンス</li>
+    <li>加工したデータ（build/ の JSON と表）：CC BY 4.0（出典の各資料の利用条件にも従ってください）</li>
+  </ul>
+
+  <h2>作成者</h2>
+  <p id="author"></p>
+  <p><a class="back" href="index.html">← 計算の画面に戻る</a></p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="fine" id="version"></p>
+  </div>
+</footer>
+<script src="about.js"></script>
+</body>
+</html>

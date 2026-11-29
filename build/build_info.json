@@ -1,0 +1,205 @@
+{
+ "additional_spending_start": 2027,
+ "cases": [
+  {
+   "key": "growth1",
+   "label": "成長戦略実現ケース①"
+  },
+  {
+   "key": "growth2",
+   "label": "成長戦略実現ケース②"
+  },
+  {
+   "key": "baseline",
+   "label": "現状投影ケース"
+  }
+ ],
+ "config": {
+  "base_year": 2024,
+  "gdp_vintage": "2026Q1_2nd",
+  "horizon": 2070,
+  "shisan_vintage": "2026-07"
+ },
+ "default_case": "growth2",
+ "inputs": {
+  "cao_shisan/2026-07/keisuuhyo.xlsx": {
+   "id": "S1-01,S1-02",
+   "note": "中長期試算 計数表（計数表(長期)、財政の詳細計数表3ケース）",
+   "sha256": "eb45004885411574edc94b5ac5b7dabe127a63b73bbb63a4a130e64b7e01e4c5",
+   "url": "https://www5.cao.go.jp/keizai2/keizai-syakai/shisan/keisuuhyo.xlsx"
+  },
+  "egov_laws/419AC0000000023_20261128.xml": {
+   "id": "S2-16",
+   "note": "特別会計に関する法律（附則第4条 交付税特会の借入金の額。交付税特会借入金の償還計画）",
+   "sha256": "363db9119e777de7cd30e9e08ff13e55039ab898f417bf5d183d88a6845e096d",
+   "url": "https://laws.e-gov.go.jp/api/1/lawdata/419AC0000000023"
+  },
+  "esri_kakuho/2024/2024s6_2_jp.xlsx": {
+   "id": "S1-10",
+   "note": "年次推計 付表6(2) GFS形式",
+   "sha256": "362f28742ebef20bb4e97036bb080f246e69c42d7856012b1a2d84356bcb6aad",
+   "url": "https://www.esri.cao.go.jp/jp/sna/data/data_list/kakuhou/files/2024/tables/2024s6_2_jp.xlsx"
+  },
+  "esri_kakuho/2024/2024s6_jp.xlsx": {
+   "id": "S1-09",
+   "note": "年次推計 付表6(1) 一般政府の部門別勘定",
+   "sha256": "124032a480312e5645c355e4534898a4a316f5c8257c426443fddd69501b1871",
+   "url": "https://www.esri.cao.go.jp/jp/sna/data/data_list/kakuhou/files/2024/tables/2024s6_jp.xlsx"
+  },
+  "esri_qe/2026Q1_2nd/def-fy2612.csv": {
+   "id": "S1-06",
+   "note": "GDPデフレーター 年度",
+   "sha256": "55098f34a3b0024e559c316a549721eb43a2b450b741c8e76b3b519d102fd4c9",
+   "url": "https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/2026/qe261_2/tables/def-fy2612.csv"
+  },
+  "esri_qe/2026Q1_2nd/gaku-jfy2612.csv": {
+   "id": "S1-05",
+   "note": "実質GDP 年度",
+   "sha256": "c1a2fa495f01984ef789fdfea178bb58c3c3b18d3534f27c88d4621b4a8db9f0",
+   "url": "https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/2026/qe261_2/tables/gaku-jfy2612.csv"
+  },
+  "esri_qe/2026Q1_2nd/gaku-mfy2612.csv": {
+   "id": "S1-04",
+   "note": "名目GDP 年度",
+   "sha256": "02aaa0dc6e6390fd2a4b7bf50f2a5aa8972297a656ca64e1cba1921309834c6d",
+   "url": "https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/2026/qe261_2/tables/gaku-mfy2612.csv"
+  },
+  "esri_qe/2026Q1_2nd/kshotoku-fy2612.csv": {
+   "id": "S1-07",
+   "note": "雇用者報酬 年度",
+   "sha256": "1bdfe9bd04345fe6da17a439ae57c4b100c6328231cd327401bdc621fe7e8721",
+   "url": "https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/2026/qe261_2/tables/kshotoku-fy2612.csv"
+  },
+  "ipss_pop/r5/1-9.xlsx": {
+   "id": "S1-11",
+   "note": "将来推計人口 令和5年推計 出生中位・死亡中位 男女各歳",
+   "sha256": "e5c891579abc21d85d370c203cb431593c71bfa56ac0e541f85df01c7f7ba639",
+   "url": "https://www.ipss.go.jp/pp-zenkoku/j/zenkoku2023/db_zenkoku2023/s_tables/1-9.xlsx"
+  },
+  "ipss_sscost/r06/R06-13.xlsx": {
+   "id": "S1-13",
+   "note": "社会保障費用統計 第13表",
+   "sha256": "c4f797096d84bb3aaa61ed35c8edc2aafbc5bfd0307512fb901d635213387951",
+   "url": "https://www.ipss.go.jp/ss-cost/j/fsss-R06/3/R06-13.xlsx"
+  },
+  "ipss_sscost/r06/R06-14.xlsx": {
+   "id": "S1-14",
+   "note": "社会保障費用統計 第14表",
+   "sha256": "73c7b573848786c93049fb29581ee88a963c159f1280489405a5096a0c920160",
+   "url": "https://www.ipss.go.jp/ss-cost/j/fsss-R06/3/R06-14.xlsx"
+  },
+  "ipss_sscost/r06/R06-syukei2.xlsx": {
+   "id": "S3-06",
+   "note": "社会保障費用統計 令和6年度 集計表2（制度別の財源内訳。国と地方の実効負担率の較正に前倒しで使う）",
+   "sha256": "835e95426199ca579c0ae8a902e256b26cac34d3be714c726c952781b8ed3b1d",
+   "url": "https://www.ipss.go.jp/ss-cost/j/fsss-R06/2/R06-syukei2.xlsx"
+  },
+  "mof_budget/r08/20.pdf": {
+   "id": "S2-18",
+   "note": "財務省「令和8年度予算（政府案）」防衛関係予算の概要（防衛力整備計画対象経費・防衛関係費）",
+   "sha256": "73e3b69dbee3f2d8f012271b4b247a85e8b225c093da3edb5c2a5e42dac1dd7c",
+   "url": "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2026/seifuan2026/20.pdf"
+  },
+  "mof_debt/2026/manual_values.csv": {
+   "id": "manual",
+   "note": "手作業の転記（各行に出典の頁を記載）",
+   "sha256": "dce5b7fb9bb3458403bbf58fe29760320ff040bcf3ff0109044f6f14a667b315",
+   "url": ""
+  },
+  "mof_debt/gbb/suii_20261127.xls": {
+   "id": "S1-16",
+   "note": "国債及び借入金並びに政府保証債務現在高 推移表",
+   "sha256": "7978b0c9f067fd14de9659d0e9b837ef8a4dc88a5ce9190b0ff8804b8b0b21cd",
+   "url": "https://www.mof.go.jp/jgbs/reference/gbb/suii.xls"
+  },
+  "mof_stat/04_20261128.xlsx": {
+   "id": "S2-02",
+   "note": "財政統計 第4表 歳入の主要科目別決算",
+   "sha256": "2c46125d2884eff1f5d7455d471a8ee2998b80db2b33af914f08cc5c0f980713",
+   "url": "https://www.mof.go.jp/policy/budget/reference/statistics/04.xlsx"
+  },
+  "mof_stat/20_20261128.xlsx": {
+   "id": "S2-01",
+   "note": "財政統計 第20表 主要経費別の一般会計歳出（予算現額・決算額）",
+   "sha256": "7ba4cfc1494bba753f486f30fda924acd6bb1bccdbe2756fe35876285b4f3970",
+   "url": "https://www.mof.go.jp/policy/budget/reference/statistics/20.xlsx"
+  },
+  "mof_tax/sozeiinshi_20261128.pdf": {
+   "id": "S2-06",
+   "note": "令和8年度租税及び印紙収入予算（交付税原資の検算）。転記は soumu_chizai_plan/manual_chizai.csv",
+   "sha256": "3c656fdac68e4687a9fb61372cad40fac912591ba265a7d0a528377e6de30ef2",
+   "url": "https://www.mof.go.jp/tax_policy/summary/condition/sozeiinshi.pdf"
+  },
+  "mof_tax/zeisyu_20261127.xls": {
+   "id": "S1-17",
+   "note": "一般会計税収の推移",
+   "sha256": "e4e77786bad43ee5ebb27c7b21b36040039e5899b4d63db4e17ca25be638febb",
+   "url": "https://www.mof.go.jp/tax_policy/summary/condition/zeisyu.xls"
+  },
+  "ref/anpo/cas_20261027_shiryo2.pdf": {
+   "id": "S2-19",
+   "note": "財務省「安全保障と経済財政について」（令和8年10月27日 資料2）。安全保障関連経費（防衛力整備計画対象経費＋補完的な取組）",
+   "sha256": "29a4b6fb028cd1df8344952c66869a6d961d9e724e5da0d2986546b9cdeabd7e",
+   "url": "https://www.cas.go.jp/jp/seisaku/boueiryoku_kaigi/sogoteki_dai5/shiryo2.pdf"
+  },
+  "ref/anpo/sangiin_20260303069.pdf": {
+   "id": "S2-20",
+   "note": "参議院常任委員会調査室「対ＧＤＰ比の議論で用いられる安全保障関連経費」（立法と調査、2026年3月）",
+   "sha256": "1d6f29fd24266b2b2051ccfe383002b1ff2f8d201b36c85974bb66c52f3f59fe",
+   "url": "https://www.sangiin.go.jp/jpn/shiryo/chousa/rippou_chousa/backnumber/2026pdf/20260303069.pdf"
+  },
+  "soumu_chizai_plan/manual_chizai.csv": {
+   "id": "manual",
+   "note": "手作業の転記（各行に出典の頁を記載）",
+   "sha256": "358a6adb9f83d0c39fb5401eeec23173f3146cd7f16d2b1561756e21afbc34d7",
+   "url": ""
+  },
+  "soumu_chizai_plan/r06/000919208.pdf": {
+   "id": "S2-08",
+   "note": "令和6年度地方財政対策の概要（財源不足と補塡）",
+   "sha256": "40fb0fe96de0267928d68f4f9c5adcb50b1967716a3fee904b013fb96ab40e65",
+   "url": "https://www.soumu.go.jp/main_content/000919208.pdf"
+  },
+  "soumu_chizai_plan/r08/001056961.pdf": {
+   "id": "S2-07",
+   "note": "令和8年度地方財政計画（3）",
+   "sha256": "ba863f25d13faee500c40394244777d9ef60761d1f31029bb8909f2506d3819c",
+   "url": "https://www.soumu.go.jp/main_content/001056961.pdf"
+  },
+  "soumu_chizai_plan/r08/oboegaki.html": {
+   "id": "S2-09",
+   "note": "令和8年度地方財政対策についての覚書（交付税特会借入金の償還計画など）",
+   "sha256": "316c5625553be20c1e4c016ddfb339c60f57b195333e50556532503d51ee1dce",
+   "url": "https://www.mof.go.jp/about_mof/act/kokuji_tsuutatsu/tsuutatsu/r8chihozaiseitaisaku-oboegaki.html"
+  },
+  "soumu_debt/001007084.pdf": {
+   "id": "S2-12",
+   "note": "地方財政の借入金残高の状況",
+   "sha256": "7cbcc7cc6fc98194501820f29c9fc77ea3f5ddd8cfb2a5362f79362ef4c8f4f8",
+   "url": "https://www.soumu.go.jp/main_content/001007084.pdf"
+  },
+  "soumu_hakusho/r08/001063943.pdf": {
+   "id": "S2-10",
+   "note": "令和8年版地方財政白書（令和6年度決算）本体",
+   "sha256": "8d60ce5c57ac005fd7e1f884bf0e807e1e851ed2067e4c611f4f0c212a0a6a14",
+   "url": "https://www.soumu.go.jp/main_content/001063943.pdf"
+  },
+  "stat_jinsui/2024/05k2024-1.xlsx": {
+   "id": "S1-12",
+   "note": "人口推計 2024年10月1日 第1表",
+   "sha256": "0fb515bfb5bec519f306cbe22a81f170d65826ad472a173df2a485ffbe86b96e",
+   "url": "https://www.stat.go.jp/data/jinsui/2024np/zuhyou/05k2024-1.xlsx"
+  }
+ },
+ "labels": {
+  "attribution": "この推計は川出真清（日本大学経済学部）による個人の研究成果であり、政府や所属機関の推計・見解ではありません。",
+  "base_year": "2024年度（実績）",
+  "gdp": "内閣府 四半期別GDP速報 2026年1–3月期2次速報（2026年6月8日公表）",
+  "population": "国立社会保障・人口問題研究所「日本の将来推計人口（令和5年推計）」出生中位・死亡中位（2024年は総務省統計局「人口推計」に合わせた）",
+  "shisan": "内閣府「中長期の経済財政に関する試算」令和8年7月30日（計数表 2026年8月6日更新）"
+ },
+ "license": "加工データ：CC BY 4.0。出典の各資料は公共データ利用規約（第1.0版）による。本データは中長期試算に準拠した独自推計の入力であり、政府が作成したものではない（作成者の名義は未定：決定N7）。",
+ "link_end_year": 2027,
+ "policies_path": "policies/policies.json",
+ "user_shift_start": 2028
+}

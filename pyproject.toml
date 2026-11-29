@@ -1,0 +1,23 @@
+[project]
+name = "fisccast-national-model"
+version = "0.1.0"
+description = "FiscCast/National: an independent projection of Japan's national and local public finances, based on the Cabinet Office medium-to-long-term fiscal projections"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+    "openpyxl>=3.1",
+    "xlrd>=2.0",
+    "matplotlib>=3.8",
+    "pypdf>=4.0",
+    "cryptography>=50.0.2",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["engine/tests"]
+pythonpath = ["engine/python"]

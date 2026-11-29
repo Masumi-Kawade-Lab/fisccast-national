@@ -1,0 +1,676 @@
+{
+ "additional_spending.include": {
+  "description": "追加財政支出を含めるか（既定は含める。決定D3）。含めない場合は開始年度（接続期間内）から外す。接続期間に効く例外のひとつ（もうひとつは政策）。このときも接続のための調整は既定の前提で求めた値を使う",
+  "kind": "公表値",
+  "source": "政府試算 本体 p.1 脚注6",
+  "unit": "-",
+  "value": true
+ },
+ "additional_spending.local_burden_ratio": {
+  "description": "追加財政支出に伴う地方負担の割合（1.3兆円／10兆円）。地方の歳出に入る",
+  "kind": "公表値",
+  "source": "内閣府「中長期の経済財政に関する試算」令和8年7月30日 本体 p.13 脚注23（国土強靱化の地方負担1.3兆円）",
+  "unit": "比",
+  "value": 0.13
+ },
+ "bridge.gdp_ratio": {
+  "description": "起点の年度のつなぎ項目（SNAベースのPB－制度ベースのPB、国・地方の合計）の対GDP比（参考）。将来の計算では、接続期間は政府試算の値。その後は「その他収入＋つなぎ項目」の純額を接続の最終年度の対GDP比で一定とし、その他収入との差をつなぎ項目とする（決定N3を修正）",
+  "kind": "較正",
+  "source": "計数表（起点の年度）",
+  "unit": "比",
+  "value": -0.00964558390942362
+ },
+ "compensation_rule": {
+  "description": "雇用者報酬の延ばし方。gdp_share＝GDP速報の最終年度の雇用者報酬/名目GDPを一定。wage_x_pop15_64＝賃金上昇率×15〜64歳人口",
+  "kind": "仮置き",
+  "source": "本報告書",
+  "unit": "-",
+  "value": "gdp_share"
+ },
+ "compensation_share": {
+  "description": "雇用者報酬/名目GDP",
+  "kind": "較正",
+  "source": "GDP速報（2026Q1_2nd）最終年度",
+  "unit": "比",
+  "value": 0.4862422710814899
+ },
+ "debt.average_maturity_years": {
+  "description": "平均残存期間。毎年 1/M ＋ 残高の増加分 が新発債の金利で借り換わる",
+  "kind": "公表値",
+  "source": "財務省「債務管理リポート2026」p.162（普通国債、起点の年度）。転記は raw/mof_debt/2026/manual_values.csv",
+  "unit": "年",
+  "value": 9.5
+ },
+ "debt.average_rate_base": {
+  "description": "起点の年度の実効金利（利払費/前年度末残高）",
+  "kind": "公表値",
+  "source": "政府試算 計数表「実効金利」（0.1%刻み）",
+  "unit": "年率",
+  "value": 0.006999999999999999
+ },
+ "debt.new_issue_rate_floor": {
+  "description": "新発債の金利の下限（国債・地方債とも）。下限が効いた年は結果の rate_floor_binding に1を記録する",
+  "kind": "仮置き",
+  "source": "依頼（第1段階の仕上げ A-2）",
+  "unit": "年率",
+  "value": 0.0
+ },
+ "debt.new_issue_spread_vs_long_rate": {
+  "description": "新発債の平均金利－名目長期金利",
+  "kind": "仮置き",
+  "source": "本報告書",
+  "unit": "年率",
+  "value": 0.0
+ },
+ "kofuzei.adjust_law_table": {
+  "description": "算定基礎の表（adjust_table）より後の年度の交付税の加減算のうち、償還と利子以外のもの。地方交付税法 附則第四条の二の加算（毎年度154億円、令和9〜18年度の表）・減額（令和9〜26年度）・精算（令和9〜18年度）と、令和8年度の覚書で加算することとしている額（令和12〜20年度）",
+  "kind": "公表値",
+  "source": "地方交付税法 附則第四条の二（e-Gov法令API、raw/egov_laws）、「令和8年度地方財政対策についての覚書」",
+  "unit": "兆円",
+  "value": {
+   "2027": -0.09678281010000002,
+   "2028": -0.09168280999999999,
+   "2029": -0.055482809999999994,
+   "2030": 0.13451719,
+   "2031": 0.048015890199999994,
+   "2032": 0.007915890200000011,
+   "2033": -0.012384109799999987,
+   "2034": -0.03238410979999999,
+   "2035": -0.04238410979999999,
+   "2036": -0.052384102,
+   "2037": -0.023173221999999997,
+   "2038": -0.031773222,
+   "2039": -0.043173222,
+   "2040": -0.043173222,
+   "2041": -0.043173222,
+   "2042": -0.043173222,
+   "2043": -0.043173222,
+   "2044": -0.043173222,
+   "2045": 0.0154,
+   "2046": 0.0154,
+   "2047": 0.0154,
+   "2048": 0.0154,
+   "2049": 0.0154,
+   "2050": 0.0154,
+   "2051": 0.0154,
+   "2052": 0.0154,
+   "2053": 0.0154,
+   "2054": 0.0154,
+   "2055": 0.0154,
+   "2056": 0.0154,
+   "2057": 0.0154,
+   "2058": 0.0154,
+   "2059": 0.0154,
+   "2060": 0.0154,
+   "2061": 0.0154,
+   "2062": 0.0154,
+   "2063": 0.0154,
+   "2064": 0.0154,
+   "2065": 0.0154,
+   "2066": 0.0154,
+   "2067": 0.0154,
+   "2068": 0.0154,
+   "2069": 0.0154,
+   "2070": 0.0154
+  }
+ },
+ "kofuzei.adjust_table": {
+  "description": "交付税の加減算（精算分、法定加算、交付税特会借入金の償還・利子、剰余金など）。地方交付税の総額 －（国税4税の法定率分＋地方法人税）。起点の年度は決算の交付税から求めた",
+  "kind": "較正",
+  "source": "総務省「令和8年度地方団体の歳入歳出総額の見込額」第6表 地方交付税の算定基礎（p.32）。転記は raw/soumu_chizai_plan/manual_chizai.csv",
+  "unit": "兆円",
+  "value": {
+   "2024": -0.5811669363904715,
+   "2025": -2.232157000000002,
+   "2026": -3.2756699999999985
+  }
+ },
+ "kofuzei.liquor_share_of_other_national": {
+  "description": "その他の国税のうち酒税の割合（予算額の比で一定）",
+  "kind": "較正",
+  "source": "財務省「令和8年度租税及び印紙収入予算」（S2-06）",
+  "unit": "比",
+  "value": 0.10402684563758392
+ },
+ "kofuzei.local_corporate_tax_ratio": {
+  "description": "地方法人税の収入額／法人税の収入額（令和8年度の見込額の比で一定）",
+  "kind": "較正",
+  "source": "総務省「令和8年度地方団体の歳入歳出総額の見込額」第6表 地方交付税の算定基礎（p.32）。転記は raw/soumu_chizai_plan/manual_chizai.csv",
+  "unit": "比",
+  "value": 0.1183755315036722
+ },
+ "kofuzei.statutory_rates": {
+  "description": "交付税の法定率（国税の税目ごと）",
+  "kind": "公表値",
+  "source": "地方交付税法 第6条（e-Gov法令API、raw/egov_laws）：所得税及び法人税の33.1%、酒税の50%、消費税の19.5%、地方法人税の全額",
+  "unit": "比",
+  "value": {
+   "consumption": 0.195,
+   "corporate": 0.331,
+   "income": 0.331,
+   "liquor": 0.5,
+   "local_corporate": 1.0
+  }
+ },
+ "kofuzei.tokkai_balance_start": {
+  "description": "交付税特会借入金（地方負担分）の残高の起点",
+  "kind": "公表値",
+  "source": "「令和8年度地方財政対策についての覚書」第十五項（令和7年12月24日）、総務省「地方財政の借入金残高の状況」",
+  "unit": "兆円",
+  "value": {
+   "balance": 22.6178464,
+   "year": 2026
+  }
+ },
+ "kofuzei.tokkai_repay_schedule": {
+  "description": "交付税特会借入金の元金償還。特別会計に関する法律 附則第四条の借入金の限度額の年度ごとの減少額（令和9年度0.8兆円、令和10年度0.9兆円、令和11〜30年度は毎年度1兆円）と、覚書の令和31年度の残額。利子は新発債の金利×残高【仮置き】。償還と利子は交付税の加減算として交付税を減らす",
+  "kind": "公表値",
+  "source": "特別会計に関する法律 附則第四条（e-Gov法令API、raw/egov_laws）、「令和8年度地方財政対策についての覚書」第十五項",
+  "unit": "兆円",
+  "value": {
+   "2027": 0.8,
+   "2028": 0.9,
+   "2029": 1.0,
+   "2030": 1.0,
+   "2031": 1.0,
+   "2032": 1.0,
+   "2033": 1.0,
+   "2034": 1.0,
+   "2035": 1.0,
+   "2036": 1.0,
+   "2037": 1.0,
+   "2038": 1.0,
+   "2039": 1.0,
+   "2040": 1.0,
+   "2041": 1.0,
+   "2042": 1.0,
+   "2043": 1.0,
+   "2044": 1.0,
+   "2045": 1.0,
+   "2046": 1.0,
+   "2047": 1.0,
+   "2048": 1.0,
+   "2049": 0.9178464000000001,
+   "default": 0.0
+  }
+ },
+ "link.end_year": {
+  "description": "政府試算に接続する期間の最終年度。起点の翌年度からこの年度までは、税収・その他収入・社会保障・その他の歳出・つなぎ項目・追加財政支出・地方の公債等残高を政府試算の値にそろえ、利用者の前提を効かせない。翌年度以降はこの年度の水準からモデルの規則で延ばす",
+  "kind": "仮置き",
+  "source": "config.toml [link]",
+  "unit": "年度",
+  "value": 2027
+ },
+ "local.bridge_gdp_ratio_after_link": {
+  "description": "地方のつなぎ項目（SNAの地方PB－普通会計のPB）の、接続期間の後の対GDP比。既定は過去10年（起点の年度まで、決算）の平均（第2段階で決定）。null のときは接続の最終年度の値で一定",
+  "kind": "較正",
+  "source": "政府試算の詳細計数表（実績の部分）。config.toml [local_finance] bridge_after_link",
+  "unit": "比",
+  "value": -0.0002951305993065479
+ },
+ "local.bridge_history_mean_gdp_ratio": {
+  "description": "参考：地方のつなぎ項目の過去10年（起点の年度まで、決算）の対GDP比の平均。local.bridge_gdp_ratio_after_link の候補（感度分析に使う）",
+  "kind": "較正",
+  "source": "政府試算の詳細計数表（実績の部分）",
+  "unit": "比",
+  "value": -0.0002951305993065479
+ },
+ "local.existing_rate": {
+  "description": "地方の既発分の平均金利（一定）",
+  "kind": "較正",
+  "source": "付表6 地方政府の支払利子（FISIM調整前）",
+  "unit": "年率",
+  "value": 0.005870160810005956
+ },
+ "local.existing_repayment_rate": {
+  "description": "起点の年度末の地方の残高（既発分）は、毎年この割合で元金を償還する",
+  "kind": "較正",
+  "source": "計数表（普通会計の公債費）・付表6（地方の支払利子）",
+  "unit": "年率",
+  "value": 0.06619654556283502
+ },
+ "local.grace_years": {
+  "description": "元金の据置期間",
+  "kind": "公表値",
+  "source": "内閣府「経済財政モデル（2026年度版）資料集」p.4（財政ブロック⑤）・p.43（（15）地方債）",
+  "unit": "年",
+  "value": 2
+ },
+ "local.guarantee_mode": {
+  "description": "財源保障の方式。a＝国が補塡、a1＝折半（半分は臨時財政対策債）、b＝法定率で固定（不足は地方債）。財源不足は既定の前提での地方の不足額との差で測る",
+  "kind": "仮置き",
+  "source": "設計書2.3節（決定D4）",
+  "unit": "-",
+  "value": "a"
+ },
+ "local.issuance_rule": {
+  "description": "接続期間後の地方債の発行額は、接続の最終年度の発行額からその他の歳出と同率で伸びる（内閣府モデルでは投資的経費などに連動）",
+  "kind": "仮置き",
+  "source": "内閣府「経済財政モデル（2026年度版）資料集」p.4（財政ブロック⑤）・p.43（（15）地方債）",
+  "unit": "-",
+  "value": "その他の歳出と同率"
+ },
+ "local.new_issue_premium": {
+  "description": "新規の地方債の金利－名目長期金利",
+  "kind": "仮置き",
+  "source": "内閣府「経済財政モデル（2026年度版）資料集」p.4（財政ブロック⑤）・p.43（（15）地方債）",
+  "unit": "年率",
+  "value": 0.0
+ },
+ "local.other_exp_share_np_base": {
+  "description": "その他の歳出の人件費以外のうち地方の割合（起点の年度）。接続期間は普通会計のPBを政府試算にそろえるよう毎年決め、その後は接続の最終年度の値で一定（結果の local_other_exp_share_np）",
+  "kind": "較正",
+  "source": "総務省「令和8年版地方財政白書」第5表 歳入純計決算額（令和6年度、p.23）・政府試算 p.30",
+  "unit": "比",
+  "value": 0.5905490168791402
+ },
+ "local.other_revenue_gdp_ratio": {
+  "description": "地方のその他の収入（使用料・手数料、諸収入など）の対GDP比（一定）。地方の歳出と相殺され、PBには効かない（表示用）",
+  "kind": "較正",
+  "source": "総務省「令和8年版地方財政白書」第5表 歳入純計決算額（令和6年度、p.23）",
+  "unit": "比",
+  "value": 0.018740436092405926
+ },
+ "local.pb_gdp_ratio_after_link": {
+  "description": "地方のPB（SNA）の対GDP比。接続期間は政府試算の値、その後は接続の最終年度の値で一定。国・地方のPBは変えず、国と地方への配分にだけ使う",
+  "kind": "仮置き",
+  "source": "本報告書",
+  "unit": "比",
+  "value": "接続の最終年度の値"
+ },
+ "local.personnel_share": {
+  "description": "その他の歳出の人件費のうち地方の割合",
+  "kind": "較正",
+  "source": "S1-10 付表6(2) 21雇用者報酬（地方政府）",
+  "unit": "比",
+  "value": 0.7978770734557817
+ },
+ "local.received_interest_gdp_ratio": {
+  "description": "地方の受取利子の対GDP比（一定。財政収支だけに効く）",
+  "kind": "較正",
+  "source": "計数表・付表6",
+  "unit": "比",
+  "value": 0.0004443191555695777
+ },
+ "local.special_grant_gdp_ratio": {
+  "description": "地方特例交付金等の対GDP比（令和8年度の見込額で一定）",
+  "kind": "仮置き",
+  "source": "総務省「令和8年度地方団体の歳入歳出総額の見込額」p.31–32",
+  "unit": "比",
+  "value": 0.001183229363122008
+ },
+ "local.subsidy_oe_ratio": {
+  "description": "社会保障以外の国庫支出金（義務教育・公共事業など）／その他の歳出のうち地方の分",
+  "kind": "較正",
+  "source": "総務省「令和8年版地方財政白書」第5表 歳入純計決算額（令和6年度、p.23）、総務省「令和8年度地方団体の歳入歳出総額の見込額」第7表 国庫支出金の内訳（p.33）",
+  "unit": "比",
+  "value": 0.17494097247562482
+ },
+ "local.subsidy_ss_programs": {
+  "description": "社会保障の国庫支出金が対応する制度区分",
+  "kind": "仮置き",
+  "source": "総務省「令和8年度地方団体の歳入歳出総額の見込額」第7表 国庫支出金の内訳（p.33）",
+  "unit": "-",
+  "value": [
+   "family",
+   "other"
+  ]
+ },
+ "local.subsidy_ss_ratio": {
+  "description": "社会保障の国庫支出金（生活保護・児童手当・障害者自立支援など）／家族・その他の制度の国の負担。地方の歳入と歳出の両方に入る（素通り）",
+  "kind": "較正",
+  "source": "総務省「令和8年版地方財政白書」第5表 歳入純計決算額（令和6年度、p.23）、総務省「令和8年度地方団体の歳入歳出総額の見込額」第7表 国庫支出金の内訳（p.33）",
+  "unit": "比",
+  "value": 0.9920725265533111
+ },
+ "local.term_years": {
+  "description": "新規の地方債の償還年限（元利均等）",
+  "kind": "公表値",
+  "source": "内閣府「経済財政モデル（2026年度版）資料集」p.4（財政ブロック⑤）・p.43（（15）地方債）",
+  "unit": "年",
+  "value": 20
+ },
+ "national.average_rate_base": {
+  "description": "国の公債等残高の起点の平均金利",
+  "kind": "較正",
+  "source": "計数表（実効金利）－付表6（地方の支払利子）",
+  "unit": "年率",
+  "value": 0.007179998102286742
+ },
+ "national.debt_rule": {
+  "description": "国の残高の増加 ＝ 国の利払費 －（国のPB － つなぎ項目）＋ 調整項目。国債の発行は制度ベースの収支で決まり、つなぎ項目（SNAと制度の差）は国債を増やさないとみなす",
+  "kind": "仮置き",
+  "source": "本報告書（政府試算の国の残高の動きから）",
+  "unit": "-",
+  "value": "制度ベース"
+ },
+ "national.received_interest_gdp_ratio": {
+  "description": "国の受取利子の対GDP比（一定。財政収支だけに効く）",
+  "kind": "較正",
+  "source": "計数表・付表6",
+  "unit": "比",
+  "value": 0.004927026490507191
+ },
+ "national.sfa_base_year_gdp_ratio": {
+  "description": "参考：起点の年度の国の調整項目（national.debt_rule の定義）の対GDP比。将来の計算には使わない",
+  "kind": "較正",
+  "source": "計数表（起点の年度）",
+  "unit": "比",
+  "value": 0.012652828054087253
+ },
+ "national.sfa_gdp_ratio": {
+  "description": "接続期間の後の、国の残高の調整項目の対GDP比。起点の年度の値（national.sfa_base_year_gdp_ratio）は単年度の要因に左右されるため延ばさず、0と置く",
+  "kind": "仮置き",
+  "source": "本報告書",
+  "unit": "比",
+  "value": 0.0
+ },
+ "non_tax_revenue.gdp_elasticity": {
+  "description": "一般会計のその他収入（税外収入等）は名目GDPと同率で伸びる",
+  "kind": "仮置き",
+  "source": "本報告書",
+  "unit": "倍",
+  "value": 1.0
+ },
+ "other_exp.nonpersonnel_wage_weight": {
+  "description": "人件費以外のその他の歳出の伸び＝0.6×消費者物価上昇率＋0.4×賃金上昇率",
+  "kind": "公表値",
+  "source": "内閣府「中長期の経済財政に関する試算」令和8年1月22日 本体 BOX3（pp.17–18）：公務員の人件費は賃金上昇率並み、それ以外は消費者物価上昇率と賃金上昇率を6：4で加重平均",
+  "unit": "比",
+  "value": 0.4
+ },
+ "other_exp.personnel_share": {
+  "description": "その他の歳出のうち人件費の割合（起点の年度）。人件費は賃金上昇率並みで伸びる",
+  "kind": "較正",
+  "source": "S1-10 付表6(2) 21雇用者報酬（中央政府＋地方政府）",
+  "unit": "比",
+  "value": 0.35561863223058043
+ },
+ "ss.age_weights": {
+  "description": "制度ごとの1人あたり費用の年齢区分間の比",
+  "kind": "仮置き",
+  "source": "本報告書（第3段階で国民医療費・介護給付費の年齢別の値に置き換える）",
+  "unit": "相対値",
+  "value": {
+   "care": {
+    "a00_19": 0,
+    "a20_64": 0,
+    "a65_74": 1,
+    "a75p": 6
+   },
+   "family": {
+    "a00_19": 1,
+    "a20_64": 0,
+    "a65_74": 0,
+    "a75p": 0
+   },
+   "medical": {
+    "a00_19": 0.5,
+    "a20_64": 1,
+    "a65_74": 2.5,
+    "a75p": 4.5
+   },
+   "other": {
+    "a00_19": 1,
+    "a20_64": 1,
+    "a65_74": 1,
+    "a75p": 1
+   },
+   "pension": {
+    "a00_19": 0,
+    "a20_64": 0,
+    "a65_74": 1,
+    "a75p": 1
+   }
+  }
+ },
+ "ss.care_share_of_old_age": {
+  "description": "機能別「高齢」のうち介護の割合",
+  "kind": "仮置き",
+  "source": "本報告書（社会保障費用統計の部門別「介護対策」で確かめる）",
+  "unit": "比",
+  "value": 0.18
+ },
+ "ss.high_growth_extra": {
+  "description": "「医療・介護の費用の伸び」で「高め」を選んだときに、医療と介護の単価に加える伸び",
+  "kind": "仮置き",
+  "source": "本報告書（画面の試作用）",
+  "unit": "年率",
+  "value": 0.01
+ },
+ "ss.local_share_scale": {
+  "description": "地方の負担の割合に掛けた倍率（1に近いことの確認用）",
+  "kind": "較正",
+  "source": "国立社会保障・人口問題研究所「社会保障費用統計」令和6年度 集計表2（制度別の国庫負担・他の公費負担）",
+  "unit": "倍",
+  "value": 1.0438404227931024
+ },
+ "ss.medical_extra_growth": {
+  "description": "医療の単価の上乗せ分",
+  "kind": "公表値",
+  "source": "「2040年を見据えた社会保障の将来見通し（議論の素材）」平成30年5月 p.10",
+  "unit": "年率",
+  "value": 0.007
+ },
+ "ss.national_share": {
+  "description": "制度ごとの社会保障の公費のうち国の負担の割合（実効負担率）。集計表2の制度別の国庫負担／（国庫負担＋他の公費負担）を、第1段階の公費の制度別の金額に合わせて地方の割合に同じ倍率を掛けた（第3段階で細分化する前提の仮の値）",
+  "kind": "較正",
+  "source": "国立社会保障・人口問題研究所「社会保障費用統計」令和6年度 集計表2（制度別の国庫負担・他の公費負担）。対応は calibrate.py の SS_SCHEME_MAP",
+  "unit": "比",
+  "value": {
+   "care": 0.40938069385244746,
+   "family": 0.5233222195556317,
+   "medical": 0.6672854224492137,
+   "other": 0.5233222195556317,
+   "pension": 0.9432339509579124
+  }
+ },
+ "ss.national_share_unscaled": {
+  "description": "参考：集計表2の制度別の国の負担の割合（倍率を掛ける前）",
+  "kind": "公表値",
+  "source": "国立社会保障・人口問題研究所「社会保障費用統計」令和6年度 集計表2（制度別の国庫負担・他の公費負担）",
+  "unit": "比",
+  "value": {
+   "care": 0.43418620964382976,
+   "family": 0.5433422867751408,
+   "medical": 0.6812591558195166,
+   "other": 0.5433422867751408,
+   "pension": 0.9456180774354442
+  }
+ },
+ "ss.public_share_assumed": {
+  "description": "制度ごとの給付費のうち公費の割合（仮の値）",
+  "kind": "仮置き",
+  "source": "本報告書（第3段階で社会保障費用統計 集計表2に置き換える）",
+  "unit": "比",
+  "value": {
+   "care": 0.5,
+   "family": 0.6,
+   "medical": 0.38,
+   "other": 0.7,
+   "pension": 0.22
+  }
+ },
+ "ss.public_share_scale": {
+  "description": "仮の公費割合で計算した公費の合計を、第14表の公費負担（国庫負担＋他の公費負担）に合わせる倍率",
+  "kind": "較正",
+  "source": "S1-13・S1-14",
+  "unit": "倍",
+  "value": 1.1160237130042798
+ },
+ "ss.unit_growth_rule": {
+  "description": "単価の伸び。medical_mix＝(賃金+物価)/2＋上乗せ、care_mix＝0.65×賃金＋0.35×物価、cpi＝物価",
+  "kind": "公表値",
+  "source": "設計書5.1節（「2040年を見据えた社会保障の将来見通し（議論の素材）」平成30年5月 p.10）。年金・家族・その他は仮置き",
+  "unit": "-",
+  "value": {
+   "care": "care_mix",
+   "family": "cpi",
+   "medical": "medical_mix",
+   "other": "cpi",
+   "pension": "cpi"
+  }
+ },
+ "tax.consumption_local.elasticity": {
+  "description": "地方消費税の弾性値（課税ベース：名目GDP）",
+  "kind": "仮置き",
+  "source": "設計書4章（第1段階は1.0）",
+  "unit": "倍",
+  "value": 1.0
+ },
+ "tax.consumption_national.elasticity": {
+  "description": "消費税（国）の弾性値（課税ベース：名目GDP）",
+  "kind": "仮置き",
+  "source": "設計書4章（第1段階は1.0）",
+  "unit": "倍",
+  "value": 1.0
+ },
+ "tax.consumption_national_share": {
+  "description": "消費税の変更（税率の変更・政策による減収）のうち国の消費税の割合。残りは地方消費税",
+  "kind": "公表値",
+  "source": "消費税法第29条（7.8%）・地方税法第72条の83（地方消費税は消費税額の22/78）",
+  "unit": "比",
+  "value": 0.78
+ },
+ "tax.consumption_rate_base": {
+  "description": "起点の消費税率（標準）",
+  "kind": "公表値",
+  "source": "消費税法（標準税率）",
+  "unit": "%",
+  "value": 10.0
+ },
+ "tax.corporate_national.elasticity": {
+  "description": "法人税（国）の弾性値（課税ベース：名目GDP）",
+  "kind": "仮置き",
+  "source": "設計書4章（第1段階は1.0）",
+  "unit": "倍",
+  "value": 1.0
+ },
+ "tax.income_local.elasticity": {
+  "description": "地方の所得に課される税（個人住民税・法人住民税・事業税所得割など）の弾性値（課税ベース：雇用者報酬）",
+  "kind": "仮置き",
+  "source": "設計書4章（第1段階は1.0）",
+  "unit": "倍",
+  "value": 1.0
+ },
+ "tax.income_national.elasticity": {
+  "description": "所得税（国）の弾性値（課税ベース：雇用者報酬）",
+  "kind": "公表値",
+  "source": "内閣府「経済財政モデル（2026年度版）資料集」方程式リスト（所得税 1.172349）",
+  "unit": "倍",
+  "value": 1.172349
+ },
+ "tax.lines": {
+  "description": "税目の区分・課税ベース・消費税率に連動するか",
+  "kind": "仮置き",
+  "source": "設計書4章",
+  "unit": "-",
+  "value": {
+   "consumption_local": {
+    "base": "nominal_gdp",
+    "category": "消費課税",
+    "consumption_tax": true,
+    "label": "地方消費税",
+    "sector": "local"
+   },
+   "consumption_national": {
+    "base": "nominal_gdp",
+    "category": "消費課税",
+    "consumption_tax": true,
+    "label": "消費税（国）",
+    "sector": "national"
+   },
+   "corporate_national": {
+    "base": "nominal_gdp",
+    "category": "法人課税",
+    "consumption_tax": false,
+    "label": "法人税（国）",
+    "sector": "national"
+   },
+   "income_local": {
+    "base": "compensation",
+    "category": "所得課税",
+    "consumption_tax": false,
+    "label": "地方の所得に課される税（個人住民税・法人住民税・事業税所得割など）",
+    "sector": "local"
+   },
+   "income_national": {
+    "base": "compensation",
+    "category": "所得課税",
+    "consumption_tax": false,
+    "label": "所得税（国）",
+    "sector": "national"
+   },
+   "other_local": {
+    "base": "nominal_gdp",
+    "category": "その他",
+    "consumption_tax": false,
+    "label": "その他の地方税（固定資産税・自動車税など）",
+    "sector": "local"
+   },
+   "other_national": {
+    "base": "nominal_gdp",
+    "category": "その他",
+    "consumption_tax": false,
+    "label": "その他の国税（酒税・揮発油税・相続税・印紙など）",
+    "sector": "national"
+   }
+  }
+ },
+ "tax.local_scale_sna_to_institutional": {
+  "description": "付表6の地方政府の税（SNA）を計数表の地方税収に合わせる倍率。地方税の税目構成は付表6の構成比による",
+  "kind": "較正",
+  "source": "S1-09と計数表",
+  "unit": "倍",
+  "value": 1.0627564114975614
+ },
+ "tax.national_scale": {
+  "description": "一般会計税収の推移（億円）を計数表の税収に合わせる倍率（1に近いことの確認用）",
+  "kind": "較正",
+  "source": "S1-17と計数表",
+  "unit": "倍",
+  "value": 0.9995733204310394
+ },
+ "tax.other_local.elasticity": {
+  "description": "その他の地方税（固定資産税・自動車税など）の弾性値（課税ベース：名目GDP）",
+  "kind": "仮置き",
+  "source": "設計書4章（第1段階は1.0）",
+  "unit": "倍",
+  "value": 1.0
+ },
+ "tax.other_national.elasticity": {
+  "description": "その他の国税（酒税・揮発油税・相続税・印紙など）の弾性値（課税ベース：名目GDP）",
+  "kind": "仮置き",
+  "source": "設計書4章（第1段階は1.0）",
+  "unit": "倍",
+  "value": 1.0
+ },
+ "years.base_year": {
+  "description": "起点の年度",
+  "kind": "公表値",
+  "source": "config.toml",
+  "unit": "年度",
+  "value": 2024
+ },
+ "years.consumption_tax_change_start": {
+  "description": "消費税率の変更を効かせ始める年度",
+  "kind": "仮置き",
+  "source": "設計書6章",
+  "unit": "年度",
+  "value": 2028
+ },
+ "years.horizon": {
+  "description": "推計の終了年度",
+  "kind": "公表値",
+  "source": "config.toml",
+  "unit": "年度",
+  "value": 2070
+ },
+ "years.user_shift_start": {
+  "description": "利用者の前提変更を効かせ始める年度",
+  "kind": "仮置き",
+  "source": "設計書6章",
+  "unit": "年度",
+  "value": 2028
+ }
+}

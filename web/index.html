@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>財政の見通しを試す（試作）</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="proto-banner" role="status">試作版：数値は今後変わります。引用はご遠慮ください</p>
+<header class="site-header">
+  <div class="wrap">
+    <p class="badge">試作版・公開前</p>
+    <h1>日本の財政の見通しを、自分の前提で試す</h1>
+    <p class="lead">政府の見通し（内閣府「中長期の経済財政に関する試算」）をもとに、経済の伸びや金利などの前提を変えると、国と地方の財政の姿がどう変わるかを計算します。<a href="about.html">このサイトについて（計算の方法・出典・作成者）</a></p>
+  </div>
+</header>
+
+<main class="wrap layout">
+  <div id="status" class="status status-banner" role="status">計算の準備をしています（初回は10秒ほどかかります）…</div>
+
+  <div class="interact">
+    <div class="side">
+      <aside class="controls" aria-label="前提">
+        <div class="controls-head">
+          <h2>前提</h2>
+          <button id="reset" type="button" class="reset">政府の見通しに戻す</button>
+        </div>
+        <p id="case-now" class="case-now"></p>
+
+        <section class="group" aria-labelledby="basic-h">
+          <h3 id="basic-h">基本</h3>
+
+          <div class="ctl" data-key="real">
+            <label for="real">経済の伸び</label>
+            <p class="desc">物価の動きを除いた日本経済の成長が、政府の見通しより何ポイント高いか・低いか</p>
+            <input id="real" type="range" min="-1.5" max="1.5" step="0.1" value="0">
+            <p class="val"><output id="real-out"></output></p>
+            <p class="gov" id="real-gov"></p>
+          </div>
+
+          <div class="ctl" data-key="infl">
+            <label for="infl">物価の上がり方</label>
+            <p class="desc">モノやサービスの値段の上がり方が、政府の見通しより何ポイント高いか・低いか</p>
+            <input id="infl" type="range" min="-2" max="2" step="0.1" value="0">
+            <p class="val"><output id="infl-out"></output></p>
+            <p class="gov" id="infl-gov"></p>
+          </div>
+
+          <div class="ctl" data-key="gap">
+            <label for="gap">借金の金利と経済の伸びの差</label>
+            <p class="desc">新しく借りる国の借金につく金利が、経済全体の伸びをどれだけ上回るか（大きいほど借金が膨らみやすい）</p>
+            <input id="gap" type="range" min="-2" max="3" step="0.1" value="0">
+            <p class="val"><output id="gap-out"></output></p>
+            <p class="gov" id="gap-gov"></p>
+          </div>
+
+          <div class="ctl" data-key="vat">
+            <label for="vat">消費税率</label>
+            <p class="desc" id="vat-desc">消費税の税率（いまは10%）</p>
+            <input id="vat" type="range" min="8" max="20" step="0.5" value="10">
+            <p class="val"><output id="vat-out"></output></p>
+            <p class="gov" id="vat-gov">政府の見通し：10%</p>
+          </div>
+
+          <div class="ctl" data-key="ss">
+            <span class="label" id="ss-label">医療・介護の費用の伸び</span>
+            <p class="desc">1人あたりの医療・介護の費用が、賃金や物価の伸びに加えて、どれだけ速く増えるか</p>
+            <div class="seg" role="radiogroup" aria-labelledby="ss-label">
+              <label><input type="radio" name="ss" value="price"><span>物価並み</span></label>
+              <label><input type="radio" name="ss" value="default" checked><span>政府推計の仮定</span></label>
+              <label><input type="radio" name="ss" value="high"><span>高め</span></label>
+            </div>
+            <p class="gov">政府の見通し：政府推計の仮定（医療は賃金と物価の平均＋年0.7%、介護は賃金と物価を65:35で加重平均）。「高め」はそれぞれ年1ポイント上乗せ</p>
+          </div>
+        </section>
+
+        <details class="group">
+          <summary>詳しく</summary>
+
+          <div class="ctl">
+            <label for="case">土台にする政府の見通し</label>
+            <p class="desc">政府が示した3通りの経済の見通しのうち、どれを出発点にするか</p>
+            <select id="case"></select>
+            <p class="gov" id="case-gov"></p>
+          </div>
+
+          <div class="ctl">
+            <span class="label">政府試算が置いている追加の支出</span>
+            <p class="desc" id="add-desc"></p>
+            <label class="check"><input id="add" type="checkbox" checked> 含める</label>
+            <p class="gov">政府の見通し：含める</p>
+          </div>
+
+          <div class="ctl">
+            <label for="med">医療の上乗せの大きさ</label>
+            <p class="desc">医療の技術の進歩などで、1人あたりの医療費が賃金・物価より速く伸びる分（政府推計の仮定は年0.7%）</p>
+            <input id="med" type="range" min="0" max="2" step="0.1" value="0.7">
+            <p class="val"><output id="med-out"></output></p>
+            <p class="gov">政府の見通し：年0.7%</p>
+          </div>
+
+          <div class="ctl" data-key="guarantee">
+            <span class="label" id="gm-label">政府の見通しより地方の財源が増えたり減ったりしたとき、誰が受け止めるか</span>
+            <p class="desc">前提や政策を変えると、地方の税収や地方交付税のもとになる国税が、政府の見通しより増えたり減ったりします。その増減を、国（地方交付税を増やす・減らす）と地方（地方の借金や基金）のどちらが受け止めるか</p>
+            <div class="seg seg-col" role="radiogroup" aria-labelledby="gm-label">
+              <label><input type="radio" name="gm" value="a" checked><span>国が受け止める（いまの制度に近い）</span></label>
+              <label><input type="radio" name="gm" value="a1"><span>国と地方で半分ずつ（以前の折半ルール）</span></label>
+              <label><input type="radio" name="gm" value="b"><span>地方が受け止める（地方の借金や基金で調整）</span></label>
+            </div>
+            <p class="gov" id="gm-help"></p>
+            <p class="gov">政府の見通し：国が受け止める</p>
+          </div>
+          <div class="ctl muted">
+            <span class="label">特別な事業の扱い</span>
+            <p class="desc">復興・脱炭素（GX）・AI半導体の支出と財源を、計算に含めるか</p>
+            <p class="gov">いまは政府試算の既定と同じく「含めない」で計算しています（含める計算は準備中）</p>
+          </div>
+        </details>
+      </aside>
+
+      <aside class="policies" aria-label="政策を選ぶ">
+        <h2>政策を選ぶ</h2>
+        <p class="policies-lead">オンにした政策の財政への影響を、右（または上）のグラフで見られます。経済の前提とは別に選びます。</p>
+        <div id="policy-cards"></div>
+        <div id="policy-contrib" class="policy-contrib" hidden></div>
+      </aside>
+    </div>
+
+    <section class="chart-panel" aria-label="結果のグラフ">
+      <div class="chart-stick">
+        <p id="summary" class="summary"></p>
+
+        <div class="sector-row">
+          <span class="sector-label" id="sector-label">表示する範囲</span>
+          <div class="seg seg-sector" role="radiogroup" aria-labelledby="sector-label">
+            <label><input type="radio" name="sector" value="total" checked><span>国・地方の合計</span></label>
+            <label><input type="radio" name="sector" value="national"><span>国</span></label>
+            <label><input type="radio" name="sector" value="local"><span>地方</span></label>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="グラフの種類">
+          <button type="button" role="tab" id="tab-debt" aria-controls="panel-debt" aria-selected="true" data-tab="debt">借金の比率</button>
+          <button type="button" role="tab" id="tab-pb" aria-controls="panel-pb" aria-selected="false" data-tab="pb" tabindex="-1">毎年の収支</button>
+          <button type="button" role="tab" id="tab-dec" aria-controls="panel-dec" aria-selected="false" data-tab="dec" tabindex="-1">借金の比率が動く理由</button>
+        </div>
+
+        <div class="tab-panels">
+          <div class="tab-panel" role="tabpanel" id="panel-debt" aria-labelledby="tab-debt" data-tab="debt">
+            <p class="sub" id="sub-debt">国と地方の借金が、1年間の経済の大きさ（名目GDP）の何%か。</p>
+            <div class="chart-box"><canvas id="chart-debt" aria-label="借金の残高の推移のグラフ" role="img"></canvas></div>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-pb" aria-labelledby="tab-pb" data-tab="pb" hidden>
+            <p class="sub" id="sub-pb">税金などの収入で、借金の利払い以外の支出をどれだけまかなえているか（基礎的財政収支、対GDP比）。プラスは黒字。</p>
+            <div class="chart-box"><canvas id="chart-pb" aria-label="基礎的財政収支の推移のグラフ" role="img"></canvas></div>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-dec" aria-labelledby="tab-dec" data-tab="dec" hidden>
+            <p class="sub"><span id="sub-dec-text">前の年からの変化（ポイント）を、基礎的財政収支、政策、金利と経済の伸びの差、地方の黒字の積み立てなどに分けたもの。</span>
+              <button type="button" class="help-btn" id="other-help" aria-expanded="false" aria-controls="other-help-text" title="説明を表示">?</button>
+            </p>
+            <p id="other-help-text" class="help-text" hidden>地方の黒字は借金の返済ではなく基金に積み立てられるため、借金の比率を下げません。国の残高に効かないつなぎ項目（国の収支の統計上の差）なども含みます。国の借金は一般会計などの収支で増え、地方の借金は地方債の発行と返済で動きます。</p>
+            <div class="chart-box"><canvas id="chart-dec" aria-label="借金の比率の変化の内訳のグラフ" role="img"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="charts-meta">
+        <div class="horizon-ctl">
+          <label class="check"><input id="show-ext" type="checkbox"> <span id="show-ext-label">延長を見る</span></label>
+          <p id="ext-note" class="ext-note" hidden>政府試算の範囲外で、この推計の簡略化の影響が大きい部分です</p>
+        </div>
+        <div class="legend-band" id="legend-line" aria-hidden="true" data-mode="line" data-policy="off">
+          <span class="leg-line"><i class="sw sw-gov"></i>政府の見通し</span>
+          <span class="leg-base"><i class="sw sw-base"></i>経済の前提のみ（政策なし）</span>
+          <span class="leg-line leg-user"><i class="sw sw-user"></i><span id="legend-user-label">あなたの前提での計算</span></span>
+          <span><i class="sw sw-link"></i>政府試算に接続した期間</span>
+          <span id="legend-ext"><i class="sw sw-ext"></i>政府試算の範囲外（この推計の独自の延長）</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="results-tail" aria-label="注記と表">
+    <div id="notes" class="notes"></div>
+    <details class="group table-view">
+      <summary>数値の表</summary>
+      <div class="table-scroll"><table id="table"></table></div>
+    </details>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="attrib" id="attribution"></p>
+    <p class="fine"><a href="about.html">このサイトについて（計算の方法、政府試算との差、出典の一覧、作成者）</a></p>
+    <dl class="meta" id="meta"></dl>
+    <p class="fine">出典の各資料は「公共データ利用規約（第1.0版）」に基づき利用し、本推計の作成者が加工しています。計算の方法とコードは公開予定です（コード：MIT、加工データ：CC BY 4.0）。</p>
+    <p class="fine" id="timing"></p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

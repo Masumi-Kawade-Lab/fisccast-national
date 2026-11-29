@@ -1,0 +1,252 @@
+# データ入手台帳 1章（S1-01〜S1-17）の取得先。{fetch_date} は取得日（YYYYMMDD）に置き換える。
+# kind = "auto"（スクリプトで取得） / "manual"（転記）
+
+[[source]]
+id = "S1-01,S1-02"
+url = "https://www5.cao.go.jp/keizai2/keizai-syakai/shisan/keisuuhyo.xlsx"
+dest = "cao_shisan/2026-07/keisuuhyo.xlsx"
+note = "中長期試算 計数表（計数表(長期)、財政の詳細計数表3ケース）"
+
+[[source]]
+id = "S1-03"
+url = "https://www5.cao.go.jp/keizai2/keizai-syakai/shisan/2607hontai.pdf"
+dest = "cao_shisan/2026-07/2607hontai.pdf"
+note = "中長期試算 本体PDF"
+
+[[source]]
+id = "S1-04"
+url = "https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/2026/qe261_2/tables/gaku-mfy2612.csv"
+dest = "esri_qe/2026Q1_2nd/gaku-mfy2612.csv"
+note = "名目GDP 年度"
+
+[[source]]
+id = "S1-05"
+url = "https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/2026/qe261_2/tables/gaku-jfy2612.csv"
+dest = "esri_qe/2026Q1_2nd/gaku-jfy2612.csv"
+note = "実質GDP 年度"
+
+[[source]]
+id = "S1-06"
+url = "https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/2026/qe261_2/tables/def-fy2612.csv"
+dest = "esri_qe/2026Q1_2nd/def-fy2612.csv"
+note = "GDPデフレーター 年度"
+
+[[source]]
+id = "S1-07"
+url = "https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/2026/qe261_2/tables/kshotoku-fy2612.csv"
+dest = "esri_qe/2026Q1_2nd/kshotoku-fy2612.csv"
+note = "雇用者報酬 年度"
+
+[[source]]
+id = "S1-08"
+url = "https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/2026/qe263/tables/gaku-mfy2631.csv"
+dest = "esri_qe/2026Q3_1st/gaku-mfy2631.csv"
+note = "最新版（参考）名目GDP"
+
+[[source]]
+id = "S1-08"
+url = "https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/2026/qe263/tables/gaku-jfy2631.csv"
+dest = "esri_qe/2026Q3_1st/gaku-jfy2631.csv"
+note = "最新版（参考）実質GDP"
+
+[[source]]
+id = "S1-08"
+url = "https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/2026/qe263/tables/def-fy2631.csv"
+dest = "esri_qe/2026Q3_1st/def-fy2631.csv"
+note = "最新版（参考）デフレーター"
+
+[[source]]
+id = "S1-08"
+url = "https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/2026/qe263/tables/kshotoku-fy2631.csv"
+dest = "esri_qe/2026Q3_1st/kshotoku-fy2631.csv"
+note = "最新版（参考）雇用者報酬"
+
+[[source]]
+id = "S1-09"
+url = "https://www.esri.cao.go.jp/jp/sna/data/data_list/kakuhou/files/2024/tables/2024s6_jp.xlsx"
+dest = "esri_kakuho/2024/2024s6_jp.xlsx"
+note = "年次推計 付表6(1) 一般政府の部門別勘定"
+
+[[source]]
+id = "S1-10"
+url = "https://www.esri.cao.go.jp/jp/sna/data/data_list/kakuhou/files/2024/tables/2024s6_2_jp.xlsx"
+dest = "esri_kakuho/2024/2024s6_2_jp.xlsx"
+note = "年次推計 付表6(2) GFS形式"
+
+[[source]]
+id = "S1-11"
+url = "https://www.ipss.go.jp/pp-zenkoku/j/zenkoku2023/db_zenkoku2023/s_tables/1-9.xlsx"
+dest = "ipss_pop/r5/1-9.xlsx"
+note = "将来推計人口 令和5年推計 出生中位・死亡中位 男女各歳"
+
+[[source]]
+id = "S1-12"
+url = "https://www.stat.go.jp/data/jinsui/2024np/zuhyou/05k2024-1.xlsx"
+dest = "stat_jinsui/2024/05k2024-1.xlsx"
+note = "人口推計 2024年10月1日 第1表"
+
+[[source]]
+id = "S1-13"
+url = "https://www.ipss.go.jp/ss-cost/j/fsss-R06/3/R06-13.xlsx"
+dest = "ipss_sscost/r06/R06-13.xlsx"
+note = "社会保障費用統計 第13表"
+
+[[source]]
+id = "S1-14"
+url = "https://www.ipss.go.jp/ss-cost/j/fsss-R06/3/R06-14.xlsx"
+dest = "ipss_sscost/r06/R06-14.xlsx"
+note = "社会保障費用統計 第14表"
+
+[[source]]
+id = "S1-15"
+url = "https://www.mof.go.jp/jgbs/publication/debt_management_report/2026/saimu2026.pdf"
+dest = "mof_debt/2026/saimu2026.pdf"
+note = "債務管理リポート2026（数値は manual_values.csv に転記）"
+
+[[source]]
+id = "S1-16"
+url = "https://www.mof.go.jp/jgbs/reference/gbb/suii.xls"
+dest = "mof_debt/gbb/suii_{fetch_date}.xls"
+note = "国債及び借入金並びに政府保証債務現在高 推移表"
+
+[[source]]
+id = "S1-17"
+url = "https://www.mof.go.jp/tax_policy/summary/condition/zeisyu.xls"
+dest = "mof_tax/zeisyu_{fetch_date}.xls"
+note = "一般会計税収の推移"
+
+# ---- 第1段階の修正で追加（2026-11-27） ----
+[[source]]
+id = "S1-18"
+url = "https://www5.cao.go.jp/keizai2/keizai-syakai/shisan/2601hontai.pdf"
+dest = "cao_shisan/2026-01/2601hontai.pdf"
+note = "中長期試算 令和8年1月22日版 本体PDF（BOX3「非社会保障歳出の推計の見直しについて」）"
+
+[[source]]
+id = "S3-08"
+url = "https://www5.cao.go.jp/keizai3/econome/ef2rrrrrr-all.pdf"
+dest = "ref/cao_model/ef2rrrrrr-all.pdf"
+note = "内閣府計量分析室「経済財政モデル（2026年度版）資料集」令和8年6月"
+
+# ---- 第2段階（国と地方に分ける）で追加（2026-11-28）。台帳2章 ----
+[[source]]
+id = "S2-01"
+url = "https://www.mof.go.jp/policy/budget/reference/statistics/20.xlsx"
+dest = "mof_stat/20_{fetch_date}.xlsx"
+note = "財政統計 第20表 主要経費別の一般会計歳出（予算現額・決算額）"
+
+[[source]]
+id = "S2-02"
+url = "https://www.mof.go.jp/policy/budget/reference/statistics/04.xlsx"
+dest = "mof_stat/04_{fetch_date}.xlsx"
+note = "財政統計 第4表 歳入の主要科目別決算"
+
+[[source]]
+id = "S2-04"
+url = "https://www.bb.mof.go.jp/server/2025/excel/DL202577001.xlsx"
+dest = "mof_bb/2025/DL202577001.xlsx"
+note = "予算書・決算書データベース 令和7年度 一般会計 決算（科目別）"
+
+[[source]]
+id = "S2-06"
+url = "https://www.mof.go.jp/tax_policy/summary/condition/sozeiinshi.pdf"
+dest = "mof_tax/sozeiinshi_{fetch_date}.pdf"
+note = "令和8年度租税及び印紙収入予算（交付税原資の検算）。転記は soumu_chizai_plan/manual_chizai.csv"
+
+[[source]]
+id = "S2-07"
+url = "https://www.soumu.go.jp/main_content/001056959.pdf"
+dest = "soumu_chizai_plan/r08/001056959.pdf"
+note = "令和8年度地方財政計画（1）"
+
+[[source]]
+id = "S2-07"
+url = "https://www.soumu.go.jp/main_content/001056960.pdf"
+dest = "soumu_chizai_plan/r08/001056960.pdf"
+note = "令和8年度地方財政計画（2）"
+
+[[source]]
+id = "S2-07"
+url = "https://www.soumu.go.jp/main_content/001056961.pdf"
+dest = "soumu_chizai_plan/r08/001056961.pdf"
+note = "令和8年度地方財政計画（3）"
+
+[[source]]
+id = "S2-08"
+url = "https://www.soumu.go.jp/main_content/000919208.pdf"
+dest = "soumu_chizai_plan/r06/000919208.pdf"
+note = "令和6年度地方財政対策の概要（財源不足と補塡）"
+
+[[source]]
+id = "S2-09"
+url = "https://www.mof.go.jp/about_mof/act/kokuji_tsuutatsu/tsuutatsu/r8chihozaiseitaisaku-oboegaki.html"
+dest = "soumu_chizai_plan/r08/oboegaki.html"
+note = "令和8年度地方財政対策についての覚書（交付税特会借入金の償還計画など）"
+
+[[source]]
+id = "S2-10"
+url = "https://www.soumu.go.jp/main_content/001063943.pdf"
+dest = "soumu_hakusho/r08/001063943.pdf"
+note = "令和8年版地方財政白書（令和6年度決算）本体"
+
+[[source]]
+id = "S2-12"
+url = "https://www.soumu.go.jp/main_content/001007084.pdf"
+dest = "soumu_debt/001007084.pdf"
+note = "地方財政の借入金残高の状況"
+
+[[source]]
+id = "S2-14"
+url = "https://www.mof.go.jp/tax_policy/tax_reform/outline/fy2026/08taikou_09.htm"
+dest = "mof_taxreform/r08/08taikou_09.html"
+note = "令和8年度の税制改正（内国税関係）による増減収見込額"
+
+[[source]]
+id = "S2-16"
+url = "https://laws.e-gov.go.jp/api/1/lawdata/325AC0000000211"
+dest = "egov_laws/325AC0000000211_{fetch_date}.xml"
+note = "地方交付税法（第6条 法定率）"
+
+[[source]]
+id = "S3-06"
+url = "https://www.ipss.go.jp/ss-cost/j/fsss-R06/2/R06-syukei2.xlsx"
+dest = "ipss_sscost/r06/R06-syukei2.xlsx"
+note = "社会保障費用統計 令和6年度 集計表2（制度別の財源内訳。国と地方の実効負担率の較正に前倒しで使う）"
+
+[[source]]
+id = "S2-16"
+url = "https://laws.e-gov.go.jp/api/1/lawdata/419AC0000000023"
+dest = "egov_laws/419AC0000000023_{fetch_date}.xml"
+note = "特別会計に関する法律（附則第4条 交付税特会の借入金の額。交付税特会借入金の償還計画）"
+
+# ---- 防衛費のカードの見直し（2026-11-29）
+[[source]]
+id = "S2-18"
+url = "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2026/seifuan2026/20.pdf"
+dest = "mof_budget/r08/20.pdf"
+note = "財務省「令和8年度予算（政府案）」防衛関係予算の概要（防衛力整備計画対象経費・防衛関係費）"
+
+[[source]]
+id = "S2-18"
+url = "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2026/seifuan2026/19.pdf"
+dest = "mof_budget/r08/19.pdf"
+note = "財務省「令和8年度予算（政府案）」防衛関係予算（説明資料）"
+
+# ---- 防衛費のカードを国家安全保障戦略の定義に合わせる（2026-11-29）
+[[source]]
+id = "S2-19"
+url = "https://www.cas.go.jp/jp/seisaku/boueiryoku_kaigi/sogoteki_dai5/shiryo2.pdf"
+dest = "ref/anpo/cas_20261027_shiryo2.pdf"
+note = "財務省「安全保障と経済財政について」（令和8年10月27日 資料2）。安全保障関連経費（防衛力整備計画対象経費＋補完的な取組）"
+
+[[source]]
+id = "S2-20"
+url = "https://www.sangiin.go.jp/jpn/shiryo/chousa/rippou_chousa/backnumber/2026pdf/20260303069.pdf"
+dest = "ref/anpo/sangiin_20260303069.pdf"
+note = "参議院常任委員会調査室「対ＧＤＰ比の議論で用いられる安全保障関連経費」（立法と調査、2026年3月）"
+
+[[source]]
+id = "S2-21"
+url = "https://www.mof.go.jp/about_mof/councils/fiscal_system_council/sub-of_fiscal_system/proceedings/material/zaiseia20251111/02.pdf"
+dest = "ref/anpo/zaiseia_20251111_02.pdf"
+note = "財政制度等審議会 財政制度分科会 資料2「防衛」（2025年11月11日）"
