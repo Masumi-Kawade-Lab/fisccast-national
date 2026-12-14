@@ -40,6 +40,8 @@ uv run python engine/python/calibrate.py     # raw/ と config.toml から build
 uv run python engine/python/compare.py       # 政府試算との比較の表と図（build/reports/）
 ```
 
+参議院『立法と調査』（`raw/ref/anpo/sangiin_20260303069.pdf`）は転載に連絡が必要なため配布に含めていません。較正に使う転記は `manual_chizai.csv` にあり、PDF 本体は `uv run python engine/python/fetch.py` で取得できます。
+
 - 同じ `raw/` と `config.toml` からは、毎回同じ `build/` ができます（テストで確かめています）。
 - 公表元のファイルが差し替えられていると、取り直した資料のハッシュ値が変わり、`build/` も変わることがあります。
 

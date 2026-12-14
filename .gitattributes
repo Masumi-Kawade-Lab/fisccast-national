@@ -1,0 +1,5 @@
+# raw/ は取得したそのもののバイト列を保つ（manifest.csv の SHA-256 と一致させるため、改行コードを変換しない）
+raw/** -text
+
+# build/ の JSON は較正（write_json）が LF で出す。checkout で CRLF に変わると再現テストのハッシュが崩れる
+build/** -text

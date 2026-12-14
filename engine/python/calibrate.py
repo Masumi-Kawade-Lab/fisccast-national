@@ -872,7 +872,9 @@ def run(out_dir: Path | None = None, model_dir: Path = MODEL_DIR) -> Path:
         if pol["effect"]["type"] == "gdp_path_above_baseline":
             pol["effect"]["baseline"].update(defense_baseline(cfg, macro[cfg["shisan"]["default_case"]]))
             for sid, part in (("S2-18", "20.pdf"), ("S2-19", ""), ("S2-20", "")):
-                sources.append(find_raw(cfg, sid, part)[1])
+                # S2-20（参議院PDF）は公開配布しない。無いときは検証を飛ばし、台帳の行だけ残す
+                _path, row = find_raw(cfg, sid, part, allow_missing=(sid == "S2-20"))
+                sources.append(row)
     (out / "policies").mkdir(parents=True, exist_ok=True)
     write_json(out / "policies" / "policies.json", catalog)
 

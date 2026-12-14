@@ -31,10 +31,20 @@ def read_manifest(cfg: dict, model_dir: Path = MODEL_DIR) -> list[dict]:
         return list(csv.DictReader(f))
 
 
-def find_raw(cfg: dict, source_id: str, contains: str = "", model_dir: Path = MODEL_DIR) -> tuple[Path, dict]:
+# 公開配布しない資料。手元に無いときはハッシュ検証を飛ばし、fetch.py で取得できる旨を示す。
+# （転載に事前連絡が必要な参議院『立法と調査』など。export_public.NO_REDISTRIBUTE と同趣旨）
+OPTIONAL_RAW = {
+    "S2-20": "配布対象外のため無い。fetch.py で取得できる",
+}
+
+
+def find_raw(cfg: dict, source_id: str, contains: str = "", model_dir: Path = MODEL_DIR,
+             allow_missing: bool = False) -> tuple[Path | None, dict]:
     """台帳の ID（例 'S1-04'）と、パスに含まれる文字列（版の名前など）でファイルを特定する。
 
     同じ ID で複数ある場合（取得日の違う版）は、取得日時が最も新しいものを使う。
+    allow_missing=True、または OPTIONAL_RAW に載る ID でファイルが無いときは、
+    検証を飛ばして (None, row) を返す（あればハッシュは検証する）。
     """
     rows = [r for r in read_manifest(cfg, model_dir)
             if source_id in r["id"].split(",") and contains in r["path"]]
@@ -43,6 +53,13 @@ def find_raw(cfg: dict, source_id: str, contains: str = "", model_dir: Path = MO
     rows.sort(key=lambda r: r["fetched_at"])
     row = rows[-1]
     path = raw_dir(cfg, model_dir) / row["path"]
+    optional = allow_missing or source_id in OPTIONAL_RAW
+    if not path.is_file():
+        if optional:
+            why = OPTIONAL_RAW.get(source_id, "手元にない。fetch.py で取得できる")
+            print(f"skip verify {source_id} {row['path']}: {why}")
+            return None, row
+        raise FileNotFoundError(f"{path} がない。fetch.py を先に実行する")
     if sha256_of(path) != row["sha256"]:
         raise ValueError(f"{path} のハッシュ値が manifest と一致しない")
     return path, row

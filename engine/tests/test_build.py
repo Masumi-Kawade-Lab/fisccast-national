@@ -43,3 +43,26 @@ def test_build_is_reproducible(tmp_path):
     current = _files(build_dir(cfg))
     current = {k: v for k, v in current.items() if k in fa}
     assert current == fa, "build/ が raw/ と config.toml から作り直したものと一致しない（calibrate.py を実行し直す）"
+
+
+def test_optional_sangiin_pdf_skips_when_missing(monkeypatch, capsys):
+    """参議院PDFは配布対象外。無いときは検証を飛ばし、あればハッシュを確かめる。"""
+    from common import find_raw, load_config
+
+    cfg = load_config()
+    path, row = find_raw(cfg, "S2-20")
+    assert path is not None and path.is_file()
+    assert "sangiin" in path.name
+
+    real_is_file = Path.is_file
+
+    def fake_is_file(self):
+        if self.name == "sangiin_20260303069.pdf":
+            return False
+        return real_is_file(self)
+
+    monkeypatch.setattr(Path, "is_file", fake_is_file)
+    missing, row2 = find_raw(cfg, "S2-20")
+    assert missing is None
+    assert row2["path"] == row["path"]
+    assert "配布対象外のため無い" in capsys.readouterr().out
