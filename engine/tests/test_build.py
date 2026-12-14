@@ -46,14 +46,11 @@ def test_build_is_reproducible(tmp_path):
 
 
 def test_optional_sangiin_pdf_skips_when_missing(monkeypatch, capsys):
-    """参議院PDFは配布対象外。無いときは検証を飛ばし、あればハッシュを確かめる。"""
-    from common import find_raw, load_config
+    """参議院PDFが無いとき：検証を飛ばし、skip verify を表示する（実ファイルの有無に依存しない）。"""
+    from common import find_raw, load_config, read_manifest
 
     cfg = load_config()
-    path, row = find_raw(cfg, "S2-20")
-    assert path is not None and path.is_file()
-    assert "sangiin" in path.name
-
+    row_m = next(r for r in read_manifest(cfg) if "S2-20" in r["id"].split(","))
     real_is_file = Path.is_file
 
     def fake_is_file(self):
@@ -62,7 +59,22 @@ def test_optional_sangiin_pdf_skips_when_missing(monkeypatch, capsys):
         return real_is_file(self)
 
     monkeypatch.setattr(Path, "is_file", fake_is_file)
-    missing, row2 = find_raw(cfg, "S2-20")
+    missing, row = find_raw(cfg, "S2-20")
     assert missing is None
-    assert row2["path"] == row["path"]
-    assert "配布対象外のため無い" in capsys.readouterr().out
+    assert row["path"] == row_m["path"]
+    out = capsys.readouterr().out
+    assert "skip verify S2-20" in out
+    assert "配布対象外のため無い" in out
+
+
+def test_optional_sangiin_pdf_verifies_when_present():
+    """参議院PDFがあるときだけ：実在パスと manifest のハッシュ一致を確かめる。"""
+    from common import find_raw, load_config, sha256_of
+
+    cfg = load_config()
+    path, row = find_raw(cfg, "S2-20")
+    if path is None:
+        pytest.skip("参議院PDFが手元にない（配布対象外。fetch.py で取得できる）")
+    assert path.is_file()
+    assert "sangiin" in path.name
+    assert sha256_of(path) == row["sha256"]
