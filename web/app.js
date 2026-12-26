@@ -83,6 +83,7 @@ async function fetchText(path) {
 
 async function init() {
   try {
+    window.__fisccastUI?.loading?.(1);
     const info = JSON.parse(await fetchText(BUILD + "build_info.json"));
     state.info = info;
     const v = info.config.shisan_vintage;
@@ -103,6 +104,7 @@ async function init() {
     const policySrc = await fetchText("../engine/python/policy.py");
 
     $("status").textContent = "計算の仕組みを読み込んでいます…";
+    window.__fisccastUI?.loading?.(2);
     const py = await loadPyodide();
     py.FS.writeFile("engine.py", engineSrc);
     py.FS.writeFile("policy.py", policySrc);
@@ -114,9 +116,14 @@ async function init() {
     py.globals.set("CAT_TXT", catTxt);
     py.runPython(GLUE);
     state.py = py;
+    window.__fisccastUI?.loading?.(3);
+    // 「最初の計算」の段階を一度描かせる（裏のタブでも止まらないように、時間でも進める）
+    await new Promise((resolve) => { requestAnimationFrame(() => setTimeout(resolve, 0)); setTimeout(resolve, 100); });
 
     setupControls();
+    if (window.__fisccastUI) window.__fisccastUI.prepareInputs(document);
     setupPolicies();
+    if (window.__fisccastUI) window.__fisccastUI.preparePolicies();
     setupTabs();
     for (const c of info.cases) state.defaults[c.key] = runEngine(c.key, {});
     createCharts();
@@ -124,12 +131,15 @@ async function init() {
     state.loadMs = performance.now() - T0;
     $("status").textContent = "";
     renderTiming();
-    window.__fisccast = { ready: true, state, runEngine };
+    window.__fisccast = { ready: true, state, runEngine, SECTORS };
+    afterUpdateUI();
+    finishLoadingUI("done");
   } catch (e) {
     console.error(e);
     $("status").textContent = "読み込みに失敗しました：" + e.message;
     $("status").classList.add("error");
     window.__fisccast = { ready: false, error: String(e) };
+    finishLoadingUI("error");
   }
 }
 
@@ -239,11 +249,6 @@ function setupControls() {
   }));
   $("reset").addEventListener("click", resetAll);
   $("show-ext").addEventListener("change", () => { state.showExt = $("show-ext").checked; schedule(); });
-  $("other-help").addEventListener("click", () => {
-    const open = $("other-help").getAttribute("aria-expanded") === "true";
-    $("other-help").setAttribute("aria-expanded", open ? "false" : "true");
-    $("other-help-text").hidden = open;
-  });
   renderControlTexts();
 }
 
@@ -402,12 +407,14 @@ function baseOptions(yTitle, bands) {
     plugins: {
       legend: { display: false },
       periodBands: bands,
-      tooltip: { callbacks: { title: (items) => `${items[0].label}年度`,
+      tooltip: { backgroundColor: css("--surface"), borderColor: line, borderWidth: 1,
+        titleColor: css("--text"), bodyColor: css("--text"), cornerRadius: 8, padding: 10,
+        callbacks: { title: (items) => `${items[0].label}年度`,
         label: (it) => `${it.dataset.label}：${it.parsed.y === null ? "—" : it.parsed.y.toFixed(1)}${it.dataset.unit || "%"}` } },
     },
     scales: {
-      x: { grid: { display: false }, ticks: { color: text2, maxRotation: 0, autoSkip: true, autoSkipPadding: 12 } },
-      y: { grid: { color: line }, ticks: { color: text2 }, title: { display: true, text: yTitle, color: text2 } },
+      x: { border: { display: false }, grid: { display: false }, ticks: { color: text2, font: { size: 12 }, maxRotation: 0, autoSkip: true, autoSkipPadding: 12 } },
+      y: { border: { color: line }, grid: { color: line, lineWidth: 0.5 }, ticks: { color: text2, font: { size: 12 } }, title: { display: true, text: yTitle, color: text2 } },
     },
   };
 }
@@ -422,15 +429,16 @@ function createCharts() {
   const lineSets = () => ([
     { label: "政府の見通し", data: [], borderColor: gov, borderDash: [6, 4], borderWidth: 2, pointRadius: 0, spanGaps: false },
     { label: "経済の前提のみ（政策なし）", data: [], borderColor: gov, borderWidth: 1.5, pointRadius: 0, hidden: true, segment: dashSeg },
-    { label: "あなたの前提での計算", data: [], borderColor: acc, borderWidth: 2.5, pointRadius: 0, segment: dashSeg },
+    { label: "あなたの前提での計算", data: [], borderColor: acc, borderWidth: 2.5, pointRadius: 0, segment: dashSeg,
+      fill: "start", backgroundColor: (context) => window.__fisccastUI?.lineFill(context) ?? css("--chart-fill-top") },
   ]);
   state.charts.debt = mk("chart-debt", "line", "%（対GDP比）", lineSets());
   state.charts.pb = mk("chart-pb", "line", "%（対GDP比）", lineSets());
   state.charts.dec = mk("chart-dec", "bar", "ポイント", [
-    { label: "基礎的財政収支", data: [], backgroundColor: css("--c1"), stack: "s", unit: "ポイント", borderColor: css("--surface") || "#fff", borderWidth: 1 },
-    { label: "政策", data: [], backgroundColor: "#8e44ad", stack: "s", unit: "ポイント", borderColor: css("--surface") || "#fff", borderWidth: 1 },
-    { label: "金利と経済の伸びの差", data: [], backgroundColor: css("--c2"), stack: "s", unit: "ポイント", borderColor: css("--surface") || "#fff", borderWidth: 1 },
-    { label: OTHER_LABEL, data: [], backgroundColor: css("--c3"), stack: "s", unit: "ポイント", borderColor: css("--surface") || "#fff", borderWidth: 1 },
+    { label: "基礎的財政収支", data: [], backgroundColor: css("--c1"), stack: "s", unit: "ポイント", borderColor: css("--surface"), borderWidth: 1 },
+    { label: "政策", data: [], backgroundColor: css("--c-policy"), stack: "s", unit: "ポイント", borderColor: css("--surface"), borderWidth: 1 },
+    { label: "金利と経済の伸びの差", data: [], backgroundColor: css("--c2"), stack: "s", unit: "ポイント", borderColor: css("--surface"), borderWidth: 1 },
+    { label: OTHER_LABEL, data: [], backgroundColor: css("--c3"), stack: "s", unit: "ポイント", borderColor: css("--surface"), borderWidth: 1 },
   ]);
   state.charts.dec.options.plugins.legend = { display: true, position: "bottom",
     labels: { color: css("--text-2"), boxWidth: 12, filter: (item, data) => !data.datasets[item.datasetIndex].hidden } };
@@ -523,6 +531,26 @@ function update() {
   renderFooter();
   renderTiming();
   requestAnimationFrame(() => { const ch = state.charts[state.activeTab]; if (ch) ch.resize(); });
+  afterUpdateUI();
+}
+
+// ui.js が古い版のまま読み込まれても止まらないように、ある方を呼ぶ
+function finishLoadingUI(kind) {
+  const ui = window.__fisccastUI;
+  if (ui?.loading) { ui.loading(kind); return; }
+  if ($("loading")) $("loading").hidden = true;
+  document.body.classList.remove("is-loading");
+  // ui.js が読めず結論の数字を描けないときは、光ったままの枠を隠し、そのことを伝える（古い版で描けたときは残す）
+  if (!ui?.renderKpis && $("kpis")) {
+    $("kpis").hidden = true;
+    if (kind === "done") $("status").textContent = "画面の部品（ui.js）を読み込めなかったため、結論の数字を省いています。再読み込みしてください。";
+  }
+}
+
+function afterUpdateUI() {
+  const ui = window.__fisccastUI;
+  if (ui?.afterUpdate) ui.afterUpdate();
+  else if (ui?.renderKpis) ui.renderKpis();
 }
 
 function debtParts(r, end) {
@@ -709,9 +737,12 @@ function renderTable(r, tg, end) {
       + `<td id="cell-pbn-${y}">${fmt(r.series.pb_national_gdp_pct[i], 2)}</td><td id="cell-pbl-${y}">${fmt(r.series.pb_local_gdp_pct[i], 2)}</td>`
       + `<td id="cell-debtn-${y}">${fmt(r.series.debt_national_gdp_pct[i], 1)}</td><td id="cell-debtl-${y}">${fmt(r.series.debt_local_gdp_pct[i], 1)}</td></tr>`;
   });
-  $("table").innerHTML = `<thead><tr><th>年度</th><th>区分</th><th>基礎的財政収支（あなた）</th><th>同（政府）</th>`
-    + `<th>借金の比率（あなた）</th><th>同（政府）</th><th>実効金利（あなた）</th>`
-    + `<th>国の収支</th><th>地方の収支</th><th>国の借金の比率</th><th>地方の借金の比率</th></tr></thead><tbody>${rows.join("")}</tbody>`;
+  $("table").innerHTML = `<colgroup><col><col></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup>`
+    + `<colgroup span="1"></colgroup><colgroup span="4"></colgroup><thead><tr><th rowspan="2" scope="col">年度</th><th rowspan="2" scope="col">区分</th>`
+    + `<th colspan="2" scope="colgroup">基礎的財政収支（対GDP比、%）</th><th colspan="2" scope="colgroup">借金の比率（対GDP比、%）</th>`
+    + `<th scope="col">実効金利（%）</th><th colspan="4" scope="colgroup">あなたの前提での国と地方の内訳（対GDP比、%）</th></tr>`
+    + `<tr><th scope="col">あなた</th><th scope="col">政府</th><th scope="col">あなた</th><th scope="col">政府</th><th scope="col">あなた</th>`
+    + `<th scope="col">国の収支</th><th scope="col">地方の収支</th><th scope="col">国の借金の比率</th><th scope="col">地方の借金の比率</th></tr></thead><tbody>${rows.join("")}</tbody>`;
 }
 
 function renderFooter() {

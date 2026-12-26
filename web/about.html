@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>このサイトについて｜財政の見通しを試す（試作）</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=5">
+<script>try { const t = localStorage.getItem("fisccast-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
 </head>
-<body>
-<p class="proto-banner" role="status">試作版：数値は今後変わります。引用はご遠慮ください</p>
+<body class="about-page">
 <header class="site-header">
   <div class="wrap">
-    <p class="badge">試作版・公開前</p>
     <h1>このサイトについて</h1>
+    <p class="badge">試作版・公開前</p>
     <p class="lead"><a class="back" href="index.html">← 財政の見通しを試す（計算の画面）に戻る</a></p>
   </div>
 </header>
@@ -86,6 +86,7 @@
     <p class="fine" id="version"></p>
   </div>
 </footer>
-<script src="about.js"></script>
+<p class="proto-banner" role="status">試作版：数値は今後変わります。引用はご遠慮ください</p>
+<script src="about.js?v=5"></script>
 </body>
 </html>

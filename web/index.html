@@ -5,28 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>財政の見通しを試す（試作）</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=5">
+<script>try { const t = localStorage.getItem("fisccast-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
 </head>
-<body>
-<p class="proto-banner" role="status">試作版：数値は今後変わります。引用はご遠慮ください</p>
+<body class="app-shell is-loading">
 <header class="site-header">
   <div class="wrap">
-    <p class="badge">試作版・公開前</p>
-    <h1>日本の財政の見通しを、自分の前提で試す</h1>
-    <p class="lead">政府の見通し（内閣府「中長期の経済財政に関する試算」）をもとに、経済の伸びや金利などの前提を変えると、国と地方の財政の姿がどう変わるかを計算します。<a href="about.html">このサイトについて（計算の方法・出典・作成者）</a></p>
+    <div class="site-title">
+      <h1>日本の財政の見通しを、自分の前提で試す</h1><p class="badge">試作版・公開前</p>
+    </div>
+    <a href="about.html">このサイトについて<span>（計算の方法・出典・作成者）</span></a>
+    <button type="button" class="theme-toggle" id="theme-toggle"><span class="theme-icon" aria-hidden="true">◐</span><span class="theme-text">自動</span></button>
+    <button type="button" class="side-toggle" id="side-toggle" aria-controls="side" aria-expanded="true">操作欄を閉じる</button>
   </div>
 </header>
+<div id="side-scrim" class="side-scrim" hidden></div>
 
-<main class="wrap layout">
-  <div id="status" class="status status-banner" role="status">計算の準備をしています（初回は10秒ほどかかります）…</div>
-
-  <div class="interact">
-    <div class="side">
-      <aside class="controls" aria-label="前提">
-        <div class="controls-head">
-          <h2>前提</h2>
-          <button id="reset" type="button" class="reset">政府の見通しに戻す</button>
-        </div>
+<aside class="side" id="side" aria-label="操作欄">
+  <div class="side-screen-head">
+    <h2 id="side-screen-title">前提を変える</h2>
+    <button type="button" id="side-screen-close" class="side-screen-close" aria-controls="side" aria-expanded="false">閉じる</button>
+  </div>
+  <div class="side-tabs" role="tablist" aria-label="操作欄">
+    <button type="button" role="tab" id="side-tab-basic" aria-controls="side-basic" aria-selected="true">前提</button>
+    <button type="button" role="tab" id="side-tab-policy" aria-controls="side-policy" aria-selected="false" tabindex="-1">政策</button>
+    <button type="button" role="tab" id="side-tab-detail" aria-controls="side-detail" aria-selected="false" tabindex="-1">詳しく</button>
+  </div>
+  <div class="side-content">
+      <section class="controls" id="side-basic" role="tabpanel" aria-labelledby="side-tab-basic">
         <p id="case-now" class="case-now"></p>
 
         <section class="group" aria-labelledby="basic-h">
@@ -76,24 +82,24 @@
           </div>
         </section>
 
-        <details class="group">
-          <summary>詳しく</summary>
+      </section>
+      <section class="controls" id="side-detail" role="tabpanel" aria-labelledby="side-tab-detail" hidden>
 
-          <div class="ctl">
+          <div class="ctl" data-short="土台">
             <label for="case">土台にする政府の見通し</label>
             <p class="desc">政府が示した3通りの経済の見通しのうち、どれを出発点にするか</p>
             <select id="case"></select>
             <p class="gov" id="case-gov"></p>
           </div>
 
-          <div class="ctl">
+          <div class="ctl" data-short="追加の支出" data-on="含める" data-off="含めない">
             <span class="label">政府試算が置いている追加の支出</span>
             <p class="desc" id="add-desc"></p>
             <label class="check"><input id="add" type="checkbox" checked> 含める</label>
             <p class="gov">政府の見通し：含める</p>
           </div>
 
-          <div class="ctl">
+          <div class="ctl" data-short="医療の上乗せ">
             <label for="med">医療の上乗せの大きさ</label>
             <p class="desc">医療の技術の進歩などで、1人あたりの医療費が賃金・物価より速く伸びる分（政府推計の仮定は年0.7%）</p>
             <input id="med" type="range" min="0" max="2" step="0.1" value="0.7">
@@ -101,7 +107,7 @@
             <p class="gov">政府の見通し：年0.7%</p>
           </div>
 
-          <div class="ctl" data-key="guarantee">
+          <div class="ctl" data-key="guarantee" data-short="地方の財源の増減">
             <span class="label" id="gm-label">政府の見通しより地方の財源が増えたり減ったりしたとき、誰が受け止めるか</span>
             <p class="desc">前提や政策を変えると、地方の税収や地方交付税のもとになる国税が、政府の見通しより増えたり減ったりします。その増減を、国（地方交付税を増やす・減らす）と地方（地方の借金や基金）のどちらが受け止めるか</p>
             <div class="seg seg-col" role="radiogroup" aria-labelledby="gm-label">
@@ -117,21 +123,49 @@
             <p class="desc">復興・脱炭素（GX）・AI半導体の支出と財源を、計算に含めるか</p>
             <p class="gov">いまは政府試算の既定と同じく「含めない」で計算しています（含める計算は準備中）</p>
           </div>
-        </details>
-      </aside>
+      </section>
 
-      <aside class="policies" aria-label="政策を選ぶ">
+      <section class="policies" id="side-policy" role="tabpanel" aria-labelledby="side-tab-policy" aria-label="政策を選ぶ" hidden>
         <h2>政策を選ぶ</h2>
         <p class="policies-lead">オンにした政策の財政への影響を、右（または上）のグラフで見られます。経済の前提とは別に選びます。</p>
         <div id="policy-cards"></div>
         <div id="policy-contrib" class="policy-contrib" hidden></div>
-      </aside>
-    </div>
+      </section>
+  </div>
+  <div class="side-actions">
+    <button id="reset" type="button" class="reset">政府の見通しに戻す</button>
+  </div>
+  <div class="side-return">
+    <button type="button" id="side-screen-return" aria-controls="side" aria-expanded="false">グラフに戻る</button>
+  </div>
+</aside>
 
+<main class="layout">
+  <div class="overview">
+    <p class="lead">政府の見通し（内閣府「中長期の経済財政に関する試算」）をもとに、経済の伸びや金利などの前提を変えると、国と地方の財政の姿がどう変わるかを計算します。</p>
+    <div id="status" class="status status-banner" role="status">計算の準備をしています（初回は10秒ほどかかります）…</div>
+    <div id="loading" class="loading" aria-hidden="true">
+      <ol class="loading-steps">
+        <li data-step="1" class="is-current">データを読み込む</li>
+        <li data-step="2">計算の仕組みを準備する</li>
+        <li data-step="3">最初の計算</li>
+      </ol>
+      <span class="loading-time" id="loading-time"></span>
+    </div>
+    <div id="changes" class="changes is-empty" tabindex="-1" hidden>
+      <span class="changes-title" id="changes-title">政府の見通しから変えた前提</span>
+      <ul class="changes-list" aria-labelledby="changes-title"></ul>
+      <p class="changes-none">なし（政府の見通しのままです）</p>
+    </div>
+    <div class="kpis" id="kpis" aria-label="結論の数字">
+      <div class="kpi" data-kpi="debt"><span class="kpi-label"></span><strong class="kpi-value"></strong><span class="kpi-delta"></span><span class="kpi-pin" hidden></span></div>
+      <div class="kpi" data-kpi="pb"><span class="kpi-label"></span><strong class="kpi-value"></strong><span class="kpi-delta"></span><span class="kpi-pin" hidden></span></div>
+      <div class="kpi" data-kpi="policy" hidden><span class="kpi-label"></span><strong class="kpi-value"></strong></div>
+    </div>
+    <p id="summary" class="summary"></p>
     <section class="chart-panel" aria-label="結果のグラフ">
       <div class="chart-stick">
-        <p id="summary" class="summary"></p>
-
+        <div class="chart-toolbar">
         <div class="sector-row">
           <span class="sector-label" id="sector-label">表示する範囲</span>
           <div class="seg seg-sector" role="radiogroup" aria-labelledby="sector-label">
@@ -146,6 +180,7 @@
           <button type="button" role="tab" id="tab-pb" aria-controls="panel-pb" aria-selected="false" data-tab="pb" tabindex="-1">毎年の収支</button>
           <button type="button" role="tab" id="tab-dec" aria-controls="panel-dec" aria-selected="false" data-tab="dec" tabindex="-1">借金の比率が動く理由</button>
         </div>
+        </div>
 
         <div class="tab-panels">
           <div class="tab-panel" role="tabpanel" id="panel-debt" aria-labelledby="tab-debt" data-tab="debt">
@@ -158,7 +193,7 @@
           </div>
           <div class="tab-panel" role="tabpanel" id="panel-dec" aria-labelledby="tab-dec" data-tab="dec" hidden>
             <p class="sub"><span id="sub-dec-text">前の年からの変化（ポイント）を、基礎的財政収支、政策、金利と経済の伸びの差、地方の黒字の積み立てなどに分けたもの。</span>
-              <button type="button" class="help-btn" id="other-help" aria-expanded="false" aria-controls="other-help-text" title="説明を表示">?</button>
+              <button type="button" class="help-btn" id="other-help" aria-haspopup="dialog" title="説明を表示">?</button>
             </p>
             <p id="other-help-text" class="help-text" hidden>地方の黒字は借金の返済ではなく基金に積み立てられるため、借金の比率を下げません。国の残高に効かないつなぎ項目（国の収支の統計上の差）なども含みます。国の借金は一般会計などの収支で増え、地方の借金は地方債の発行と返済で動きます。</p>
             <div class="chart-box"><canvas id="chart-dec" aria-label="借金の比率の変化の内訳のグラフ" role="img"></canvas></div>
@@ -171,10 +206,16 @@
           <label class="check"><input id="show-ext" type="checkbox"> <span id="show-ext-label">延長を見る</span></label>
           <p id="ext-note" class="ext-note" hidden>政府試算の範囲外で、この推計の簡略化の影響が大きい部分です</p>
         </div>
+        <div class="pin-ctl" id="pin-ctl" hidden>
+          <button type="button" id="pin-set" class="pin-btn" title="借金の比率と毎年の収支のグラフに、いまの結果の線を残します">この結果を固定して比べる</button>
+          <button type="button" id="pin-clear" class="pin-btn" hidden>固定を外す</button>
+          <p id="pin-note" class="pin-note" aria-live="polite" hidden></p>
+        </div>
         <div class="legend-band" id="legend-line" aria-hidden="true" data-mode="line" data-policy="off">
           <span class="leg-line"><i class="sw sw-gov"></i>政府の見通し</span>
           <span class="leg-base"><i class="sw sw-base"></i>経済の前提のみ（政策なし）</span>
           <span class="leg-line leg-user"><i class="sw sw-user"></i><span id="legend-user-label">あなたの前提での計算</span></span>
+          <span class="leg-line" id="legend-pin" hidden><i class="sw sw-pin"></i>固定した結果</span>
           <span><i class="sw sw-link"></i>政府試算に接続した期間</span>
           <span id="legend-ext"><i class="sw sw-ext"></i>政府試算の範囲外（この推計の独自の延長）</span>
         </div>
@@ -189,9 +230,8 @@
       <div class="table-scroll"><table id="table"></table></div>
     </details>
   </section>
-</main>
 
-<footer class="site-footer">
+<footer class="site-footer" role="contentinfo">
   <div class="wrap">
     <p class="attrib" id="attribution"></p>
     <p class="fine"><a href="about.html">このサイトについて（計算の方法、政府試算との差、出典の一覧、作成者）</a></p>
@@ -200,9 +240,20 @@
     <p class="fine" id="timing"></p>
   </div>
 </footer>
+</main>
+<p class="proto-banner" role="status">試作版：数値は今後変わります。引用はご遠慮ください</p>
+
+<dialog id="info-modal" aria-labelledby="info-modal-title">
+  <div class="info-modal-head">
+    <h2 id="info-modal-title"></h2>
+    <button type="button" class="info-modal-close" autofocus>閉じる</button>
+  </div>
+  <div class="info-modal-body" tabindex="0"></div>
+</dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="app.js"></script>
+<script src="ui.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
