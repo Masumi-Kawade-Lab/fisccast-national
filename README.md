@@ -4,6 +4,7 @@
 
 - **画面**：https://masumi-kawade-lab.github.io/fisccast-national/ （リポジトリ https://github.com/Masumi-Kawade-Lab/fisccast-national ）
 - **作成者**：川出真清（日本大学経済学部）
+- **協力者**：小島広行（日本大学大学院経済学研究科 OB）
 - **位置づけ**：内閣府「中長期の経済財政に関する試算」（以下「政府試算」）に準拠した**独自推計**です。
 - **この推計は川出真清（日本大学経済学部）による個人の研究成果であり、政府や所属機関の推計・見解ではありません。**
 - **試作版です。** 数値は今後の改訂で変わります。引用はご遠慮ください。
@@ -49,7 +50,7 @@ uv run python engine/python/compare.py       # 政府試算との比較の表と
 
 | フォルダ・ファイル | 中身 |
 |---|---|
-| `web/` | 画面（`index.html`、`app.js`、`style.css`、`about.html`） |
+| `web/` | 画面（`index.html`、`app.js`、`ui.js`、`style.css`、`about.html`、`about.js`） |
 | `engine/python/` | 計算のコード。`engine.py` の `project()` が将来の計算（標準ライブラリだけで動く純粋な関数）。`calibrate.py` が較正、`fetch.py` がデータの取得 |
 | `engine/tests/` | テスト |
 | `build/` | 較正の結果（JSON）と、政府試算との比較の表・図（`build/reports/`） |
@@ -82,3 +83,4 @@ uv run python engine/python/compare.py       # 政府試算との比較の表と
 | 日付 | 内容 |
 |---|---|
 | 2026-11-29 | 試作版を公開（政府試算 令和8年7月30日版。国・地方の合計と、国と地方への分け方、政策のカード） |
+| 2026-12-27 | 画面のデザインを更新（PC・タブレット・スマホ向けの構成、結論の数字、変えた前提の一覧、結果を固定して比べる機能、ダークモード）。計算と数値は変更なし |
