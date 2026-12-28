@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>財政の見通しを試す（試作）</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script>try { const t = localStorage.getItem("fisccast-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
 </head>
 <body class="app-shell is-loading">
@@ -152,14 +152,19 @@
       </ol>
       <span class="loading-time" id="loading-time"></span>
     </div>
+    <div id="examples" class="examples" role="group" aria-labelledby="examples-title" hidden>
+      <span class="examples-title" id="examples-title">試してみる例</span>
+      <div class="examples-list" id="examples-list"></div>
+      <p class="example-note" id="example-note" aria-live="polite" hidden></p>
+    </div>
     <div id="changes" class="changes is-empty" tabindex="-1" hidden>
       <span class="changes-title" id="changes-title">政府の見通しから変えた前提</span>
       <ul class="changes-list" aria-labelledby="changes-title"></ul>
       <p class="changes-none">なし（政府の見通しのままです）</p>
     </div>
     <div class="kpis" id="kpis" aria-label="結論の数字">
-      <div class="kpi" data-kpi="debt"><span class="kpi-label"></span><strong class="kpi-value"></strong><span class="kpi-delta"></span><span class="kpi-pin" hidden></span></div>
-      <div class="kpi" data-kpi="pb"><span class="kpi-label"></span><strong class="kpi-value"></strong><span class="kpi-delta"></span><span class="kpi-pin" hidden></span></div>
+      <div class="kpi" data-kpi="debt"><span class="kpi-label"></span><strong class="kpi-value"></strong><span class="kpi-delta"></span><span class="kpi-compare" hidden></span><span class="kpi-pin" hidden></span></div>
+      <div class="kpi" data-kpi="pb"><span class="kpi-label"></span><strong class="kpi-value"></strong><span class="kpi-delta"></span><span class="kpi-compare" hidden></span><span class="kpi-pin" hidden></span></div>
       <div class="kpi" data-kpi="policy" hidden><span class="kpi-label"></span><strong class="kpi-value"></strong></div>
     </div>
     <p id="summary" class="summary"></p>
@@ -202,6 +207,9 @@
       </div>
 
       <div class="charts-meta">
+        <div class="horizon-ctl compare-ctl">
+          <label class="check"><input id="show-compare" type="checkbox" checked> <span id="show-compare-label">もう一つのケースも並べる</span></label>
+        </div>
         <div class="horizon-ctl">
           <label class="check"><input id="show-ext" type="checkbox"> <span id="show-ext-label">延長を見る</span></label>
           <p id="ext-note" class="ext-note" hidden>政府試算の範囲外で、この推計の簡略化の影響が大きい部分です</p>
@@ -212,9 +220,10 @@
           <p id="pin-note" class="pin-note" aria-live="polite" hidden></p>
         </div>
         <div class="legend-band" id="legend-line" aria-hidden="true" data-mode="line" data-policy="off">
-          <span class="leg-line"><i class="sw sw-gov"></i>政府の見通し</span>
+          <span class="leg-line"><i class="sw sw-gov"></i><span id="legend-gov-label">政府の見通し</span></span>
           <span class="leg-base"><i class="sw sw-base"></i>経済の前提のみ（政策なし）</span>
           <span class="leg-line leg-user"><i class="sw sw-user"></i><span id="legend-user-label">あなたの前提での計算</span></span>
+          <span class="leg-line" id="legend-compare" hidden><i class="sw sw-compare"></i><span id="legend-compare-label"></span></span>
           <span class="leg-line" id="legend-pin" hidden><i class="sw sw-pin"></i>固定した結果</span>
           <span><i class="sw sw-link"></i>政府試算に接続した期間</span>
           <span id="legend-ext"><i class="sw sw-ext"></i>政府試算の範囲外（この推計の独自の延長）</span>
@@ -253,7 +262,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="ui.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="ui.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

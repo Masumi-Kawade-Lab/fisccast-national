@@ -9,7 +9,13 @@
   const tabs = [...document.querySelectorAll('.side-tabs [role="tab"]')];
 
   const app = () => (window.__fisccast?.ready ? window.__fisccast : null);
-  const signed = (value, digits = 1) => (value > 0 ? "+" : value < 0 ? "−" : "±") + Math.abs(value).toFixed(digits);
+  // 丸めて0になる値に符号を付けない（「-0.0」と出さない）
+  const roundTo = (value, digits) => (Number(Math.abs(value).toFixed(digits)) === 0 ? 0 : value);
+  const plain = (value, digits = 1) => roundTo(value, digits).toFixed(digits);
+  const signed = (value, digits = 1) => {
+    const v = roundTo(value, digits);
+    return (v > 0 ? "+" : v < 0 ? "−" : "±") + Math.abs(v).toFixed(digits);
+  };
 
   const infoModal = document.getElementById("info-modal");
   const infoTitle = document.getElementById("info-modal-title");
@@ -348,17 +354,20 @@
     legendPin.hidden = !pinned;
   }
 
+  const roleSet = (chart, role) => chart.data.datasets.find((dataset) => dataset.role === role);
+  const pinSetOf = (chart) => roleSet(chart, "pin");
+
   function drawPin() {
     const current = app();
     if (!current) return;
     const { state, SECTORS } = current;
     for (const name of ["debt", "pb"]) {
       const chart = state.charts[name];
-      if (!chart.data.datasets[3]) {
-        chart.data.datasets.push({ label: "固定した結果", data: [], borderColor: color("--c-pin"), borderWidth: 2,
+      if (!pinSetOf(chart)) {
+        chart.data.datasets.push({ label: "固定した結果", role: "pin", data: [], borderColor: color("--c-pin"), borderWidth: 2,
           pointRadius: 0, spanGaps: false, fill: false, hidden: true });
       }
-      const dataset = chart.data.datasets[3];
+      const dataset = pinSetOf(chart);
       if (!pinned && dataset.hidden && !dataset.data.length) continue;
       if (pinned) {
         const key = SECTORS[state.sector][name];
@@ -406,8 +415,14 @@
       const chart = state.charts[name];
       const government = chart.data.datasets[0].data[chart.data.labels.indexOf(String(end))];
       card.querySelector(".kpi-label").textContent = end + "年度の" + title;
-      card.querySelector(".kpi-value").textContent = Number.isFinite(value) ? value.toFixed(1) + "%" : "—";
+      card.querySelector(".kpi-value").textContent = Number.isFinite(value) ? plain(value) + "%" : "—";
       card.querySelector(".kpi-delta").textContent = "政府の見通しとの差 " + (Number.isFinite(government) && Number.isFinite(value) ? signed(value - government) + "ポイント" + deltaNote : "—");
+      const compareLine = card.querySelector(".kpi-compare");
+      compareLine.hidden = !state.compare;
+      if (state.compare) {
+        const other = state.compare.result.series[sector[name]][state.compare.result.years.indexOf(end)];
+        compareLine.textContent = `土台が${state.compare.label}なら ` + (Number.isFinite(other) ? plain(other) + "%" : "—");
+      }
       const pinLine = card.querySelector(".kpi-pin");
       pinLine.hidden = !pinned;
       if (pinned) {
@@ -621,7 +636,8 @@
         chart.data.datasets[0].borderColor = color("--gov");
         chart.data.datasets[1].borderColor = color("--gov");
         chart.data.datasets[2].borderColor = color("--accent");
-        if (chart.data.datasets[3]) chart.data.datasets[3].borderColor = color("--c-pin");
+        if (pinSetOf(chart)) pinSetOf(chart).borderColor = color("--c-pin");
+        if (roleSet(chart, "compare")) roleSet(chart, "compare").borderColor = color("--c-compare");
       }
       chart.update();
     }

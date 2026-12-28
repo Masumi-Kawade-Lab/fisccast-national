@@ -13,7 +13,7 @@
   --c2: #f47230;
   --c3: #00b894;
   --c-policy: #8e44ad;
-  --c-pin: #e8590c;
+  --c-pin: #e8590c; --c-compare: #0b7a5b;
   --chart-fill-top: rgba(37, 125, 224, 0.08);
   --chart-fill-bottom: rgba(37, 125, 224, 0);
   --warn-bg: #fff6e0;
@@ -51,7 +51,7 @@
     --on-accent: #101820;
     --error: #ff9292;
     --c-policy: #bd83d5;
-    --c-pin: #ff8f5a;
+    --c-pin: #ff8f5a; --c-compare: #4fc79f;
     --chart-fill-top: rgba(51, 140, 237, 0.08);
     --chart-fill-bottom: rgba(51, 140, 237, 0);
   }
@@ -69,7 +69,7 @@
   --on-accent: #101820;
   --error: #ff9292;
   --c-policy: #bd83d5;
-  --c-pin: #ff8f5a;
+  --c-pin: #ff8f5a; --c-compare: #4fc79f;
   --chart-fill-top: rgba(51, 140, 237, 0.08);
   --chart-fill-bottom: rgba(51, 140, 237, 0);
 }
@@ -482,11 +482,30 @@ th:first-child, td:first-child { text-align: left; }
 .range-step[aria-disabled="true"] { opacity: 0.4; cursor: default; }
 @media (max-width: 767px), (pointer: coarse) {
   .range-step { display: inline-flex; }
-  .theme-toggle, .pin-btn, .chip button, .ctl-reset { min-height: 44px; }
+  .theme-toggle, .pin-btn, .example-btn, .chip button, .ctl-reset { min-height: 44px; }
   .ctl-reset, .chip-x { min-width: 44px; justify-content: center; }
   .chip-x { display: inline-flex; align-items: center; }
   .chip-main { display: inline-flex; align-items: center; }
 }
+
+/* 試してみる例 */
+.examples { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-2); font-size: 13px; }
+.examples[hidden], .example-note[hidden] { display: none; }
+.examples-title { font-weight: 600; color: var(--text-2); }
+.examples-list { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-2); }
+.example-btn {
+  padding: var(--s-1) var(--s-3); border: 1px solid var(--line); border-radius: var(--r-pill);
+  background: var(--surface); color: var(--accent-ink); font: inherit; font-size: 13px; line-height: 1.4; cursor: pointer;
+}
+.example-btn:hover { background: var(--link-band); }
+.example-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--link-band); font-weight: 600; }
+.example-note { flex-basis: 100%; margin: 0; color: var(--text-2); }
+
+/* もう一つのケースを並べる */
+.sw-compare { border-top: 2px solid var(--c-compare); height: 0; }
+.kpi-compare { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--text-2); }
+.kpi-compare[hidden] { display: none; }
+.kpi-compare::before { content: ""; display: inline-block; width: 12px; height: 0; margin-right: var(--s-1); border-top: 2px solid var(--c-compare); vertical-align: middle; }
 
 /* 結果を固定して比べる */
 .pin-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); margin: 0 0 var(--s-2); }
@@ -566,7 +585,12 @@ th:first-child, td:first-child { text-align: left; }
   .theme-toggle { min-width: 44px; min-height: 44px; justify-content: center; padding: 0 var(--s-2); }
   .theme-text { display: none; }
   .loading { order: -1; }
-  .changes { order: 0; }
+  .examples, .changes { order: 0; }
+  /* 例のボタンは1行に収め、横にスクロールさせる（グラフを下げないため） */
+  .examples { flex-shrink: 0; }
+  .examples-title { flex: 0 0 auto; }
+  .examples-list { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; overflow-x: auto; padding: 2px; }
+  .example-btn { flex: 0 0 auto; }
   .app-shell .proto-banner { z-index: 50; display: grid; place-items: center; line-height: 1.4; }
   /* 中央のモーダルが下部の免責帯までかからない高さにする。 */
   #info-modal {

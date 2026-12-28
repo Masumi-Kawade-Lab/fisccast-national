@@ -11,6 +11,9 @@ shisan_vintage = "2026-07"  # 政府試算の版（令和8年7月30日）
 additional_spending_start = 2027
 additional_spending_first_year_trillion = 10.0
 default_case = "growth2"
+# 画面を開いたときに土台にするケースと、並べて見せるケース（default_case は較正と政策の基準に使うので、画面の都合では変えない）
+web_start_case = "baseline"
+web_compare_case = "growth2"
 # 追加財政支出に伴う地方負担：「国土強靱化の経費については、国費に伴い地方負担（1.3兆円）も発生すると想定」（本体 p.13 脚注23）。
 # 追加財政支出の初年度の額（10兆円）に対する割合として延ばす
 additional_spending_local_burden_first_year_trillion = 1.3

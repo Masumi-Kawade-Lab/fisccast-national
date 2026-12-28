@@ -37,6 +37,19 @@ const MODE_TEXT = {
   b: "地方が受け止める：地方交付税は法律で決まった割合（国税の一定割合）のままで、増減はすべて地方が受け止めます。減るときは地方の借金が増え、増えるときは地方の借金が減ります（借金を返し終えた分は基金に積み立てます）。",
 };
 const TAB_IDS = ["debt", "pb", "dec"];
+// 「試してみる例」。値は作成者が置いた仮定で、予測ではない。set にない前提は政府の見通しに戻す（土台は起動時のケース）。
+// real・gap はポイント。gap は金利と経済の伸びの差で、成長を下げると金利も同じだけ下がるため、
+// 「金利が下がらない」とするには、成長を下げた分だけ gap を上げる。
+const EXAMPLES = [
+  { id: "low-growth", label: "成長が低い", set: { real: -0.5, gap: 0.5 },
+    note: "経済の伸びを年0.5ポイント低くし、金利は下がらないと置いた例です。" },
+  { id: "high-rate", label: "金利が高い", set: { gap: 1 },
+    note: "経済の伸びはそのままで、新しく借りる借金の金利を年1ポイント高くした例です。" },
+  { id: "high-care", label: "医療・介護の費用が伸びる", set: { ss: "high" },
+    note: "1人あたりの医療・介護の費用の伸びを「高め」（年1ポイント上乗せ）にした例です。" },
+  { id: "severe", label: "厳しいケース", set: { real: -0.5, gap: 1, ss: "high" },
+    note: "経済の伸びが年0.5ポイント低く、それでも金利は年0.5ポイント高く、医療・介護の費用の伸びも「高め」と置いた例です。" },
+];
 
 const GLUE = `
 import json, math, sys
@@ -68,12 +81,14 @@ def run(case, opt_json):
 
 const state = { py: null, info: null, scenarios: {}, targets: {}, params: null, catalog: null, charts: {}, defaults: {},
   busy: false, pending: false, lastCalcMs: null, loadMs: null, showExt: false, activeTab: "debt", sector: "total",
-  last: null, lastBase: null };
+  last: null, lastBase: null, compare: null, showCompare: true };
 
 const $ = (id) => document.getElementById(id);
 const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-const fmt = (x, d = 1) => (x === null || x === undefined || Number.isNaN(x)) ? "—" : x.toFixed(d);
-const sign = (x, d = 1) => (x > 0 ? "+" : x < 0 ? "−" : "±") + Math.abs(x).toFixed(d);
+// 丸めて0になる値に符号を付けない（「-0.0」と出さない）
+const roundTo = (x, d) => (Number(Math.abs(x).toFixed(d)) === 0 ? 0 : x);
+const fmt = (x, d = 1) => (x === null || x === undefined || Number.isNaN(x)) ? "—" : roundTo(x, d).toFixed(d);
+const sign = (x, d = 1) => { const v = roundTo(x, d); return (v > 0 ? "+" : v < 0 ? "−" : "±") + Math.abs(v).toFixed(d); };
 
 async function fetchText(path) {
   const r = await fetch(path, { cache: "no-cache" });
@@ -153,6 +168,13 @@ function runEngine(caseKey, opt) {
   return r;
 }
 
+const caseLabel = (key) => state.info.cases.find((c) => c.key === key).label;
+const startCase = () => state.info.web_start_case || state.info.default_case;
+// 並べて見せるケース：起動時のケースが土台のときは比べる相手、ほかが土台のときは起動時のケース
+function compareCaseOf(caseKey) {
+  return caseKey === startCase() ? state.info.web_compare_case || null : startCase();
+}
+
 function avg(arr) { return arr.reduce((a, b) => a + b, 0) / arr.length; }
 
 function govStats(caseKey) {
@@ -219,7 +241,7 @@ function renderControlTexts() {
   $("med-out").textContent = `年 ${fmt(parseFloat($("med").value), 1)}%`;
   const label = state.info.cases.find((c) => c.key === caseKey).label;
   $("case-now").textContent = `土台：${label}（政府試算 ${state.info.config.shisan_vintage} 版）`;
-  $("case-gov").textContent = `政府の見通しの既定：${state.info.cases.find((c) => c.key === state.info.default_case).label}`;
+  $("case-gov").textContent = `最初の設定：${caseLabel(startCase())}`;
   $("gm-help").textContent = MODE_TEXT[document.querySelector('input[name="gm"]:checked').value];
 }
 
@@ -231,7 +253,7 @@ function setupControls() {
     o.value = c.key; o.textContent = c.label;
     sel.appendChild(o);
   }
-  sel.value = info.default_case;
+  sel.value = startCase();
   $("vat-desc").textContent = `${info.user_shift_start}年度以降の消費税の税率（いまは10%）`;
   $("add-desc").textContent = `政府の見通しが${info.additional_spending_start}年度以降に毎年置いている、物価を除いて10兆円の追加の支出を含めるか。`
     + `含めない場合は${info.additional_spending_start}年度から外します（政府試算に接続している期間で効く例外のひとつです。もうひとつは下の「政策」です）`;
@@ -248,8 +270,59 @@ function setupControls() {
     schedule();
   }));
   $("reset").addEventListener("click", resetAll);
+  $("show-compare").checked = true;
+  $("show-compare").addEventListener("change", () => { state.showCompare = $("show-compare").checked; schedule(); });
+  setupExamples();
   $("show-ext").addEventListener("change", () => { state.showExt = $("show-ext").checked; schedule(); });
   renderControlTexts();
+}
+
+function defaultAssumptions() {
+  return { case: startCase(), real: 0, infl: 0, gap: 0, vat: 10, med: 100 * state.params["ss.medical_extra_growth"].value,
+    ss: "default", add: true, gm: "a" };
+}
+
+function currentAssumptions() {
+  const num = (id) => parseFloat($(id).value);
+  return { case: $("case").value, real: num("real"), infl: num("infl"), gap: num("gap"), vat: num("vat"), med: num("med"),
+    ss: document.querySelector('input[name="ss"]:checked').value, add: $("add").checked,
+    gm: document.querySelector('input[name="gm"]:checked').value };
+}
+
+function setAssumptions(a) {
+  for (const id of ["case", "real", "infl", "gap", "vat", "med"]) $(id).value = a[id];
+  $("add").checked = a.add;
+  for (const name of ["ss", "gm"]) document.querySelector(`input[name="${name}"][value="${a[name]}"]`).checked = true;
+}
+
+function matchedExample() {
+  const now = currentAssumptions();
+  return EXAMPLES.find((ex) => Object.entries({ ...defaultAssumptions(), ...ex.set })
+    .every(([k, v]) => (typeof v === "number" ? Math.abs(now[k] - v) < 1e-9 : now[k] === v))) || null;
+}
+
+// 例は前提だけを置き換え、選んである政策は残す。選ばれている例をもう一度押すと、前提を政府の見通しに戻す。
+function setupExamples() {
+  $("examples-list").replaceChildren(...EXAMPLES.map((ex) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "example-btn"; b.dataset.example = ex.id; b.textContent = ex.label;
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", () => {
+      const on = matchedExample()?.id === ex.id;
+      setAssumptions({ ...defaultAssumptions(), ...(on ? {} : ex.set) });
+      window.__fisccastUI?.paintValues?.();
+      schedule();
+    });
+    return b;
+  }));
+  $("examples").hidden = false;
+}
+
+function renderExamples() {
+  const ex = matchedExample();
+  document.querySelectorAll(".example-btn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.example === ex?.id)));
+  $("example-note").textContent = ex ? `${ex.note}作成者が置いた仮定で、予測ではありません。` : "";
+  $("example-note").hidden = !ex;
 }
 
 function setupPolicies() {
@@ -338,7 +411,7 @@ function resetAll() {
   $("add").checked = true;
   document.querySelector('input[name="ss"][value="default"]').checked = true;
   document.querySelector('input[name="gm"][value="a"]').checked = true;
-  $("case").value = state.info.default_case;
+  $("case").value = startCase();
   for (const p of state.catalog.policies) {
     const on = document.getElementById(`pol-on-${p.id}`);
     on.checked = false;
@@ -410,7 +483,7 @@ function baseOptions(yTitle, bands) {
       tooltip: { backgroundColor: css("--surface"), borderColor: line, borderWidth: 1,
         titleColor: css("--text"), bodyColor: css("--text"), cornerRadius: 8, padding: 10,
         callbacks: { title: (items) => `${items[0].label}年度`,
-        label: (it) => `${it.dataset.label}：${it.parsed.y === null ? "—" : it.parsed.y.toFixed(1)}${it.dataset.unit || "%"}` } },
+        label: (it) => `${it.dataset.label}：${fmt(it.parsed.y)}${it.dataset.unit || "%"}` } },
     },
     scales: {
       x: { border: { display: false }, grid: { display: false }, ticks: { color: text2, font: { size: 12 }, maxRotation: 0, autoSkip: true, autoSkipPadding: 12 } },
@@ -431,6 +504,7 @@ function createCharts() {
     { label: "経済の前提のみ（政策なし）", data: [], borderColor: gov, borderWidth: 1.5, pointRadius: 0, hidden: true, segment: dashSeg },
     { label: "あなたの前提での計算", data: [], borderColor: acc, borderWidth: 2.5, pointRadius: 0, segment: dashSeg,
       fill: "start", backgroundColor: (context) => window.__fisccastUI?.lineFill(context) ?? css("--chart-fill-top") },
+    { label: "", role: "compare", data: [], borderColor: css("--c-compare"), borderWidth: 2, pointRadius: 0, hidden: true, segment: dashSeg },
   ]);
   state.charts.debt = mk("chart-debt", "line", "%（対GDP比）", lineSets());
   state.charts.pb = mk("chart-pb", "line", "%（対GDP比）", lineSets());
@@ -461,7 +535,11 @@ function update() {
   delete optBase.policies;
   const r = runEngine(caseKey, opt);
   const baseR = opt.policies ? runEngine(caseKey, optBase) : r;
-  state.lastCalcMs = r.ms + (opt.policies ? baseR.ms : 0);
+  // 同じ前提と政策で、土台のケースだけを替えた計算
+  const cmpKey = state.showCompare ? compareCaseOf(caseKey) : null;
+  const cmp = cmpKey ? runEngine(cmpKey, opt) : null;
+  state.compare = cmp ? { key: cmpKey, label: caseLabel(cmpKey), result: cmp } : null;
+  state.lastCalcMs = r.ms + (opt.policies ? baseR.ms : 0) + (cmp ? cmp.ms : 0);
   state.last = r;
   state.lastBase = baseR;
   const info = state.info;
@@ -501,6 +579,10 @@ function update() {
     ch.data.datasets[2].data = clipSeries(r.series[key], n);
     ch.data.datasets[2].label = hasPol ? "政策を加えた場合" : "あなたの前提での計算";
     ch.data.datasets[2].borderWidth = hasPol ? 3 : 2.5;
+    const cmpSet = ch.data.datasets.find((d) => d.role === "compare");
+    cmpSet.data = cmp ? clipSeries(cmp.series[key], n) : [];
+    cmpSet.label = cmp ? `土台が${caseLabel(cmpKey)}の場合` : "";
+    cmpSet.hidden = !cmp;
     ch.options.plugins.periodBands = bands;
     ch.update();
   }
@@ -523,6 +605,12 @@ function update() {
   legend.dataset.mode = state.activeTab === "dec" ? "dec" : "line";
   legend.dataset.policy = hasPol ? "on" : "off";
   $("legend-user-label").textContent = hasPol ? "政策を加えた場合" : "あなたの前提での計算";
+
+  $("legend-gov-label").textContent = `政府の見通し（${caseLabel(caseKey)}）`;
+  $("legend-compare").hidden = !cmp;
+  $("legend-compare-label").textContent = cmp ? `土台が${caseLabel(cmpKey)}の場合` : "";
+  $("show-compare-label").textContent = `土台が${caseLabel(compareCaseOf(caseKey) || caseKey)}の場合も並べる`;
+  renderExamples();
 
   $("summary").textContent = summarize(r, end, baseR);
   renderPolicyContrib(r, baseR, end, opt);

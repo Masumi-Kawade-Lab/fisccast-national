@@ -898,6 +898,8 @@ def run(out_dir: Path | None = None, model_dir: Path = MODEL_DIR) -> Path:
         "config": {k: cfg[k] for k in ("base_year", "horizon", "gdp_vintage", "shisan_vintage")},
         "cases": [{"key": c, "label": v["label"]} for c, v in cfg["shisan"]["cases"].items()],
         "default_case": cfg["shisan"]["default_case"],
+        "web_start_case": cfg["shisan"]["web_start_case"],
+        "web_compare_case": cfg["shisan"]["web_compare_case"],
         "link_end_year": cfg["link"]["end_year"],
         "user_shift_start": cfg["options"]["user_shift_start"],
         "additional_spending_start": cfg["shisan"]["additional_spending_start"],

@@ -201,5 +201,7 @@
  "license": "加工データ：CC BY 4.0。出典の各資料は公共データ利用規約（第1.0版）による。本データは中長期試算に準拠した独自推計の入力であり、政府が作成したものではない（作成者の名義は未定：決定N7）。",
  "link_end_year": 2027,
  "policies_path": "policies/policies.json",
- "user_shift_start": 2028
+ "user_shift_start": 2028,
+ "web_compare_case": "growth2",
+ "web_start_case": "baseline"
 }
