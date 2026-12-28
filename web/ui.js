@@ -398,6 +398,8 @@
     const end = state.scenarios[document.getElementById("case").value].shisan_end;
     const index = state.last.years.indexOf(end);
     const kpis = document.getElementById("kpis");
+    // 前提を変えていないときの差は、利用者の前提ではなく計算方法の違いから出るので、そのことを添える。
+    const deltaNote = chipItems().length ? "" : "（計算方法の違いによる差）";
     for (const [name, title] of [["debt", "借金の比率"], ["pb", "基礎的財政収支"]]) {
       const card = kpis.querySelector('[data-kpi="' + name + '"]');
       const value = state.last.series[sector[name]][index];
@@ -405,7 +407,7 @@
       const government = chart.data.datasets[0].data[chart.data.labels.indexOf(String(end))];
       card.querySelector(".kpi-label").textContent = end + "年度の" + title;
       card.querySelector(".kpi-value").textContent = Number.isFinite(value) ? value.toFixed(1) + "%" : "—";
-      card.querySelector(".kpi-delta").textContent = "政府の見通しとの差 " + (Number.isFinite(government) && Number.isFinite(value) ? signed(value - government) + "ポイント" : "—");
+      card.querySelector(".kpi-delta").textContent = "政府の見通しとの差 " + (Number.isFinite(government) && Number.isFinite(value) ? signed(value - government) + "ポイント" + deltaNote : "—");
       const pinLine = card.querySelector(".kpi-pin");
       pinLine.hidden = !pinned;
       if (pinned) {

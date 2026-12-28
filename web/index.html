@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>財政の見通しを試す（試作）</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script>try { const t = localStorage.getItem("fisccast-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
 </head>
 <body class="app-shell is-loading">
@@ -127,7 +127,7 @@
 
       <section class="policies" id="side-policy" role="tabpanel" aria-labelledby="side-tab-policy" aria-label="政策を選ぶ" hidden>
         <h2>政策を選ぶ</h2>
-        <p class="policies-lead">オンにした政策の財政への影響を、右（または上）のグラフで見られます。経済の前提とは別に選びます。</p>
+        <p class="policies-lead">オンにした政策の財政への影響を、結果のグラフで見られます。経済の前提とは別に選びます。</p>
         <div id="policy-cards"></div>
         <div id="policy-contrib" class="policy-contrib" hidden></div>
       </section>
@@ -253,7 +253,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script src="ui.js?v=5"></script>
-<script src="app.js?v=5"></script>
+<script src="ui.js?v=6"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
